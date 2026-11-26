@@ -2,13 +2,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-ink: #F3F4F6;
-  --color-paper: #0D1117;
-  --color-paper-alt: #151B23;
+  --color-ink: #171717;
+  --color-paper: #FAFAF8;
+  --color-paper-alt: #F0EFEA;
   --color-navy: #171717;
   --color-amber: #fdc354;
   --color-amber-deep: #fdc354;
   --color-postal: #FB923C;
+  --color-slate: #5B6673;
+}
+
+.dark {
+  --color-ink: #F3F4F6;
+  --color-paper: #0D1117;
+  --color-paper-alt: #151B23;
   --color-slate: #A8B0BD;
 }
 
@@ -98,6 +105,10 @@
   .chip:hover {
     background: rgba(17,24,39,.06);
   }
+}
+
+.dark .chip:hover {
+  background: rgba(255,255,255,.08);
 }
 
 .waybill-divider::before,
@@ -407,12 +418,20 @@
   font-size: 0.9em;
 }
 
+.dark .blog-markdown code {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .blog-markdown pre {
   max-width: 100%;
   overflow-x: auto;
   padding: 1rem;
   border-radius: 0.75rem;
   background: rgba(17, 24, 39, 0.05);
+}
+
+.dark .blog-markdown pre {
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .blog-markdown table {
@@ -428,9 +447,18 @@
   text-align: left;
 }
 
+.dark .blog-markdown th,
+.dark .blog-markdown td {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
 .blog-markdown th {
   font-weight: 600;
   background: rgba(17, 24, 39, 0.04);
+}
+
+.dark .blog-markdown th {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .table-wrapper {

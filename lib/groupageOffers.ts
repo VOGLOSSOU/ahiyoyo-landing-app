@@ -60,14 +60,19 @@ export function formatOfferDate(value?: string | null) {
 export function shareOffer(entry: OfferEntry) {
   const { offer, kind } = entry;
   const c = offer.corridor;
+  const price = currentPrice(entry);
   return ["AHIYOYO", offer.titre, offer.reference ? `Offre : ${offer.reference}` : null,
     `Transport : ${kind === "maritime" ? "Maritime" : "Aérien"}`,
     `Départ : ${c?.villeDepart || "-"}, ${c?.paysDepart || "-"}`,
     `Destination : ${c?.villeDestination || "-"}, ${c?.paysDestination || "-"}`,
+    price !== null ? `Tarif affiché : ${price.toLocaleString("fr-FR")} FCFA / ${kind === "maritime" ? "CBM" : "KG"}` : "Tarif à consulter sur la fiche.",
     offer.adresseDepot?.trim() ? `Adresse de dépôt :\n${offer.adresseDepot}` : null,
     offer.instructionsDepot?.trim() ? `Instructions :\n${offer.instructionsDepot}` : null,
-    formatOfferDate(offer.dateClotureCible) ? `Date limite de réception : ${formatOfferDate(offer.dateClotureCible)}` : null,
-    formatOfferDate(offer.dateDepartEstimee) ? `Départ estimé : ${formatOfferDate(offer.dateDepartEstimee)}` : null,
-    `Consultez l’offre pour son tarif actuel : ${detailUrl(entry)}`,
+    `Date limite de dépôt : ${formatOfferDate(offer.dateClotureCible) || "à confirmer"}`,
+    `Départ estimé : ${formatOfferDate(offer.dateDepartEstimee) || "à confirmer"}`,
+    typeof offer.delaiJours === "number" && Number.isInteger(offer.delaiJours) && offer.delaiJours > 0
+      ? `Délai estimatif de transport : ${offer.delaiJours} ${offer.delaiJours === 1 ? "jour" : "jours"} après le départ réel.` : null,
+    "Consultez la fiche pour vérifier le tarif actuel et la disponibilité.",
+    detailUrl(entry),
   ].filter(Boolean).join("\n\n");
 }

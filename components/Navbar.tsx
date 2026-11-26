@@ -3,6 +3,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/app/theme-provider";
+
+function ThemeToggleButton({ className = "" }: { className?: string }) {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}
+      className={`theme-toggle w-10 h-10 rounded-full border border-ink/15 flex items-center justify-center text-ink ${className}`}
+    >
+      <i className={`fa-solid ${theme === "dark" ? "fa-sun" : "fa-moon"}`} aria-hidden="true" />
+    </button>
+  );
+}
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
@@ -93,6 +108,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <ThemeToggleButton className="hidden sm:flex" />
           <a href="https://app.ahiyoyo.com" aria-label="Mon compte Ahiyoyo" className="btn-primary bg-navy text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 md:px-5 py-2.5 rounded-full whitespace-nowrap">
             <i className="fa-solid fa-user sm:mr-2" /><span className="hidden sm:inline">Mon compte</span>
           </a>
@@ -112,6 +128,10 @@ export default function Navbar() {
       {menuOpen && (
         <div id="mobile-menu" className="lg:hidden border-t border-ink/10 bg-paper px-5 py-4 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="flex flex-col text-sm font-medium text-slate">
+            <div className="flex items-center justify-between py-3 border-b border-ink/8">
+              <span>Apparence</span>
+              <ThemeToggleButton />
+            </div>
             <Link href="/suivi" className="py-3 hover:text-ink" onClick={closeMenu}>Suivi</Link>
             <Link href="/tarifs" className="py-3 hover:text-ink" onClick={closeMenu}>Adresses et tarifs</Link>
             <Link href="/blog" className="py-3 hover:text-ink" onClick={closeMenu}>Blog</Link>
