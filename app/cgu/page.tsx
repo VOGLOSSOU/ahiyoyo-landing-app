@@ -13,8 +13,8 @@ export default function TermsPage() {
   return (
     <LegalDocument
       title="Conditions générales d’utilisation et de services"
-      description="Version explicite des règles applicables à la plateforme et aux services proposés par Ahiyoyo."
-      version="VERSION RÉVISÉE DU 27 NOVEMBRE 2026 - EN VIGUEUR À COMPTER DU 27 NOVEMBRE 2026"
+      description={'Achats • Paiement de fournisseurs • Expéditions terrestres, maritimes et aériennes\nAchats avec expédition • Voyages d’affaires'}
+      version={'Version révisée du 27 novembre 2026\nEn vigueur à compter du 27 novembre 2026\nÉtablie à partir de la version du 31 juillet 2026'}
       pdfUrl={pdfUrl}
       content={cguContent}
       documentType="cgu"

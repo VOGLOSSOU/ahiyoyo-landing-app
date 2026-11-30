@@ -135,7 +135,24 @@ function LegalSection({ block }: { block: LegalBlock }) {
 
 export default function LegalDocument({ title, subtitle, description, version, pdfUrl, content, documentType }: LegalDocumentProps) {
   const blocks = parseContent(content, documentType);
-  const toc = blocks.filter((block) => documentType === "privacy" || !/^Article \d+\s[-–—]/.test(block.title));
+  const articleRanges: Record<string, string> = {
+    I: '1 à 6', II: '7 à 10', III: '11 à 14', IV: '15 à 17',
+    V: '18 à 24', VI: '25 à 28', VII: '29 et 30', VIII: '31 à 36',
+  };
+  const toc = blocks
+    .filter((block) => documentType === "privacy" || (
+      !/^Article \d+\s[-–—]/.test(block.title)
+      && block.title !== 'NOTE DE LECTURE'
+      && block.title !== 'CONTACT'
+      && !/^ANNEXE [23]\s/.test(block.title)
+    ))
+    .map((block) => {
+      if (documentType !== 'cgu') return block;
+      const section = block.title.match(/^([IVX]+)\./)?.[1];
+      return { ...block, title: section
+        ? `${block.title} (art. ${articleRanges[section]})`
+        : block.title.startsWith('ANNEXE 1') ? 'Annexes pratiques' : block.title };
+    });
 
   return (
     <>
@@ -146,8 +163,8 @@ export default function LegalDocument({ title, subtitle, description, version, p
           <div className="relative max-w-5xl mx-auto px-5 md:px-6 py-14 md:py-20 text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-tight mb-4">{title}</h1>
             {subtitle && <p className="font-display font-semibold text-amber mb-5">{subtitle}</p>}
-            <p className="text-slate max-w-2xl mx-auto leading-relaxed">{description}</p>
-            <p className="font-mono-tag text-[10px] text-slate mt-5">{version}</p>
+            <p className="text-slate max-w-2xl mx-auto leading-relaxed whitespace-pre-line">{description}</p>
+            <p className="font-mono-tag text-xs text-slate mt-5 leading-relaxed whitespace-pre-line">{version}</p>
             <a href={pdfUrl} download className="btn-primary inline-flex items-center bg-amber text-[#111827] rounded-full px-5 py-3 text-sm font-semibold mt-7"><i className="fa-solid fa-download mr-2" />Télécharger la version PDF</a>
           </div>
         </section>
