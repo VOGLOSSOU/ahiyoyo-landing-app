@@ -622,3 +622,12 @@
 @media (prefers-reduced-motion: reduce) {
   .audience-card:hover { transform: none; }
 }
+
+/* Testimonial cards straighten and lift on hover (the amber ones are tilted). */
+.testimonial-card {
+  transition: transform .35s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px) rotate(0deg);
+}

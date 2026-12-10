@@ -1,4 +1,3 @@
-import Waybill from "./Waybill";
 import Reveal from "./Reveal";
 
 const testimonials = [
@@ -34,19 +33,72 @@ const testimonials = [
   }
 ];
 
+const FLAGS: Record<string, string> = { "Bénin": "bj", "Togo": "tg", "Côte d’Ivoire": "ci" };
+
+// "Fondatrice de BISKUITI, Cotonou, Bénin" -> role, city, country
+function splitCompany(company: string) {
+  const parts = company.split(",").map((part) => part.trim());
+  const country = parts.length >= 3 ? parts.pop()! : "";
+  const city = parts.length >= 2 ? parts.pop()! : "";
+  return { role: parts.join(", "), city, country };
+}
+
+function initials(name: string) {
+  if (/^Client/i.test(name)) return null;
+  return name.split(/\s+/).map((word) => word[0]).join("").slice(0, 2).toUpperCase();
+}
+
+// Cards cycle through three looks so the strip has rhythm: paper, amber, dark.
+const VARIANTS = [
+  { card: "bg-paper-alt text-ink border border-ink/8", quote: "text-ink/90", meta: "text-slate", badge: "bg-amber/15 text-amber", avatar: "bg-amber text-[#111827]", rule: "border-ink/15" },
+  { card: "bg-amber text-[#111827] -rotate-[1.5deg]", quote: "text-[#111827]", meta: "text-[#111827]/70", badge: "bg-[#111827] text-amber", avatar: "bg-[#111827] text-amber", rule: "border-[#111827]/25" },
+  { card: "bg-navy text-white", quote: "text-white/90", meta: "text-white/60", badge: "bg-amber/15 text-amber", avatar: "bg-amber text-[#111827]", rule: "border-white/15" },
+];
+
 function TestimonialGroup({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <div className="testimonials-group flex gap-5 pr-5" aria-hidden={duplicate || undefined}>
-      {testimonials.map((testimonial, index) => (
-        <Waybill key={`${duplicate ? "duplicate-" : ""}${testimonial.name}-${index}`} className="w-[min(86vw,380px)] sm:w-[400px] min-h-[19rem] p-7 md:p-9 flex flex-col flex-shrink-0 border border-ink/8">
-          <i className="fa-solid fa-quote-left text-amber text-2xl mb-6" aria-hidden="true" />
-          <p className="text-ink/90 text-sm md:text-base leading-relaxed flex-1">{testimonial.quote}</p>
-          <div className="mt-7 pt-5 border-t border-dashed border-ink/15">
-            <p className="font-display font-semibold text-sm">{testimonial.name}</p>
-            <p className="font-mono-tag text-[10px] text-slate mt-1.5 uppercase">{testimonial.company}</p>
-          </div>
-        </Waybill>
-      ))}
+    <div className="testimonials-group flex items-center gap-6 pr-6 py-6" aria-hidden={duplicate || undefined}>
+      {testimonials.map((testimonial, index) => {
+        const look = VARIANTS[index % VARIANTS.length];
+        const { role, city, country } = splitCompany(testimonial.company);
+        const letters = initials(testimonial.name);
+        return (
+          <figure
+            key={`${duplicate ? "duplicate-" : ""}${testimonial.name}-${index}`}
+            className={`testimonial-card relative overflow-hidden rounded-[1.6rem] w-[min(86vw,380px)] sm:w-[410px] min-h-[20rem] p-7 md:p-8 flex flex-col flex-shrink-0 shadow-[0_24px_50px_-30px_rgba(0,0,0,.45)] ${look.card}`}
+          >
+            <i className="fa-solid fa-quote-right absolute -right-2 -top-4 text-[7.5rem] opacity-[.07] pointer-events-none" aria-hidden="true" />
+            <div className="flex items-center justify-between mb-6">
+              <span className={`w-11 h-11 rounded-full flex items-center justify-center ${look.badge}`}>
+                <i className="fa-solid fa-quote-left" aria-hidden="true" />
+              </span>
+              {country && (
+                <span className={`inline-flex items-center gap-2 font-mono-tag text-[10px] uppercase ${look.meta}`}>
+                  {FLAGS[country] && (
+                    // eslint-disable-next-line @next/next/no-img-element -- fixed-size decorative flag icon
+                    <img src={`https://flagcdn.com/${FLAGS[country]}.svg`} alt="" className="w-5 h-3.5 rounded-[2px] object-cover" />
+                  )}
+                  {country}
+                </span>
+              )}
+            </div>
+            <blockquote className={`text-[15px] md:text-base leading-relaxed font-medium flex-1 ${look.quote}`}>
+              {testimonial.quote}
+            </blockquote>
+            <figcaption className={`mt-7 pt-5 border-t border-dashed flex items-center gap-3.5 ${look.rule}`}>
+              <span className={`w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 font-display font-bold text-sm ${look.avatar}`} aria-hidden="true">
+                {letters ?? <i className="fa-solid fa-user text-sm" />}
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display font-bold text-sm truncate">{testimonial.name}</span>
+                <span className={`block text-xs mt-0.5 truncate ${look.meta}`}>
+                  {role}{city && <> · <i className="fa-solid fa-location-dot text-[10px] mx-0.5" aria-hidden="true" />{city}</>}
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }
@@ -55,7 +107,7 @@ export default function Testimonials() {
   return (
     <section id="temoignages" className="py-16 md:py-24 overflow-hidden">
       <div className="max-w-4xl mx-auto px-5 md:px-6">
-        <Reveal className="text-center mb-14 md:mb-20 max-w-2xl mx-auto">
+        <Reveal className="text-center mb-8 md:mb-12 max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-display font-bold leading-[1.25] mb-4">Ce que disent nos <span className="hl hl-amber hl-d1">clients</span></h2>
           <p className="text-slate text-base md:text-lg leading-relaxed">Des commerçants, importateurs et exportateurs qui utilisent déjà Ahiyoyo pour simplifier leurs échanges avec le reste du monde.</p>
         </Reveal>
