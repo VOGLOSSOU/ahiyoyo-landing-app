@@ -561,6 +561,17 @@
   color: #111827;
 }
 
+/* For blocks that always sit on the amber band, whatever the theme. */
+.hl-dark {
+  background: #111827;
+  color: var(--color-amber);
+}
+
+/* Below the fold, wait for the Reveal wrapper to enter the viewport. */
+.reveal:not(.in-view) .hl {
+  animation-play-state: paused;
+}
+
 .hl-d1 { animation-delay: .25s; }
 .hl-d2 { animation-delay: .4s; }
 .hl-d3 { animation-delay: .55s; }

@@ -13,7 +13,7 @@ export default function SupportWidget() {
       <span className="hidden md:block pointer-events-none rounded-full bg-navy text-white text-xs font-semibold px-4 py-2 shadow-lg opacity-0 translate-x-2 transition duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0">
         Nous vous écoutons
       </span>
-      <span className="support-fab relative w-14 h-14 rounded-full bg-amber text-[#111827] flex items-center justify-center shadow-xl shadow-black/20 transition-transform group-hover:-translate-y-0.5">
+      <span className="support-fab relative w-14 h-14 rounded-full bg-amber text-[#111827] flex items-center justify-center ring-4 ring-paper shadow-xl shadow-black/20 transition-transform group-hover:-translate-y-0.5">
         <i className="fa-solid fa-headset text-xl" aria-hidden="true" />
       </span>
     </a>

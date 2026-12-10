@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Corridors from "@/components/Corridors";
 import Partners from "@/components/Partners";
-import OnboardingShowcase from "@/components/OnboardingShowcase";
+import ServicePaths from "@/components/ServicePaths";
 import Problem from "@/components/Problem";
 import Audiences from "@/components/Audiences";
 import Pricing from "@/components/Pricing";
@@ -22,7 +22,7 @@ export default async function Home() {
       <Hero />
       <Corridors />
       <Partners />
-      <OnboardingShowcase />
+      <ServicePaths />
       <Problem />
       <Audiences />
       <Pricing />
