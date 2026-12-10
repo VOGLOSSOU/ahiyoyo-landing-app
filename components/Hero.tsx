@@ -13,7 +13,7 @@ export default function Hero() {
           <Reveal>
             <div className="max-w-xl">
               <h1 className="text-[2.65rem] sm:text-5xl md:text-6xl lg:text-[3.6rem] xl:text-[3.9rem] font-display font-bold leading-[1.14] tracking-[-.035em] mb-7">
-                <span className="hl hl-ink hl-d1">Achetez</span>, <span className="hl hl-ink hl-d2">vendez</span> et <span className="hl hl-ink hl-d3">expédiez</span> à <span className="hl hl-amber hl-d4">l’international</span> depuis <span className="hl hl-amber hl-d5">l’Afrique</span>.
+                <span className="hl hl-ink hl-d1">Achetez</span>, <span className="hl hl-ink hl-d2">vendez</span> <span className="hl-link">et</span> <span className="hl hl-ink hl-d3">expédiez</span> <span className="hl-link">à</span> <span className="hl hl-amber hl-d4">l’international</span> depuis <span className="hl hl-amber hl-d5">l’Afrique</span>.
               </h1>
               <p className="text-slate text-base md:text-lg leading-relaxed max-w-xl mb-9">
                 Gardez un œil sur toutes vos activités commerciales avec le reste du monde : <strong className="font-semibold text-ink">du paiement jusqu’à la livraison</strong>, sans les tracas habituels.

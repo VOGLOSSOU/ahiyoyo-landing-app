@@ -571,3 +571,11 @@
   from { opacity: 0; transform: translateY(.18em) rotate(0deg) scale(.94); }
   to { opacity: 1; transform: rotate(-3deg); }
 }
+
+/* Small linking words between highlighted keywords ("et", "à"). */
+.hl-link {
+  font-size: .55em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-slate);
+}
