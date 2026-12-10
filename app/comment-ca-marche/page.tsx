@@ -20,7 +20,7 @@ export default function CommentCaMarche() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen pt-(--header-h)">
         <HowItWorks asPage />
 
         <Services />

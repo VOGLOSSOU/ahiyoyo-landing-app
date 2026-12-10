@@ -240,7 +240,8 @@ export default function PublicTracking() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [preview, setPreview] = useState<string | null>(null);
-  const autoSearched = useRef(false);
+  // Last reference searched, so a new ?q= (e.g. from the header search) runs a new search once.
+  const lastSearched = useRef<string | null>(null);
   const resultSectionRef = useRef<HTMLDivElement>(null);
 
   const search = useCallback(async (rawReference: string) => {
@@ -250,6 +251,7 @@ export default function PublicTracking() {
       return;
     }
 
+    lastSearched.current = query;
     setLoading(true);
     setError("");
     setResult(null);
@@ -290,9 +292,11 @@ export default function PublicTracking() {
   }, [pathname, router]);
 
   useEffect(() => {
-    if (initialReference && !autoSearched.current) {
-      autoSearched.current = true;
-      void search(initialReference);
+    const query = initialReference.trim();
+    if (query && lastSearched.current !== query) {
+      setReference(query);
+      setKind(query.toUpperCase().startsWith("CMD-") ? "commande" : "colis");
+      void search(query);
     }
   }, [initialReference, search]);
 
@@ -355,7 +359,7 @@ export default function PublicTracking() {
       </section>
 
       {loading && <div className="max-w-5xl mx-auto px-5 py-16 text-center text-slate" role="status" aria-live="polite"><i className="fa-solid fa-spinner fa-spin text-amber text-2xl mb-4" /><p>Nous recherchons votre référence…</p></div>}
-      <div ref={resultSectionRef} className="scroll-mt-16">
+      <div ref={resultSectionRef} className="scroll-mt-[calc(var(--header-h)+1rem)]">
         {result && resultKind === "colis" && <PackageResult data={result} onReset={reset} onPreview={setPreview} />}
         {result && resultKind === "commande" && <OrderResult data={result} onReset={reset} onPreview={setPreview} />}
       </div>

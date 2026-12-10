@@ -122,7 +122,7 @@ function LegalSection({ block }: { block: LegalBlock }) {
   const article = /^Article \d+\s[-–—]/.test(block.title);
   const essential = block.title === "RÈGLES ESSENTIELLES À RETENIR";
   return (
-    <section id={block.id} className={`scroll-mt-24 ${article ? "py-6 border-b border-ink/8 last:border-0" : "pt-10 first:pt-0"} ${essential ? "rounded-2xl bg-amber/10 border border-amber/25 p-5 sm:p-7 mt-8" : ""}`}>
+    <section id={block.id} className={`scroll-mt-[calc(var(--header-h)+2rem)] ${article ? "py-6 border-b border-ink/8 last:border-0" : "pt-10 first:pt-0"} ${essential ? "rounded-2xl bg-amber/10 border border-amber/25 p-5 sm:p-7 mt-8" : ""}`}>
       {article
         ? <h3 className="font-display text-lg md:text-xl font-bold mb-4 text-ink">{block.title}</h3>
         : <h2 className="font-display text-xl md:text-2xl font-bold mb-6 flex items-start gap-3"><span className="w-1.5 self-stretch rounded-full bg-amber flex-shrink-0" />{block.title}</h2>}
@@ -157,7 +157,7 @@ export default function LegalDocument({ title, subtitle, description, version, p
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-16 bg-paper">
+      <main className="min-h-screen pt-(--header-h) bg-paper">
         <section className="relative overflow-hidden border-b border-ink/5">
           <div className="grain" />
           <div className="relative max-w-5xl mx-auto px-5 md:px-6 py-14 md:py-20 text-center">
@@ -171,7 +171,7 @@ export default function LegalDocument({ title, subtitle, description, version, p
 
         <section className="max-w-7xl mx-auto px-5 md:px-6 py-10 md:py-16">
           <div className="grid lg:grid-cols-[280px_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
-            <aside className="lg:sticky lg:top-24 waybill border border-ink/8 !shadow-[0_14px_40px_-32px_rgba(0,0,0,.5)] p-5 max-h-[calc(100vh-7rem)] overflow-auto">
+            <aside className="lg:sticky lg:top-[calc(var(--header-h)+2rem)] waybill border border-ink/8 !shadow-[0_14px_40px_-32px_rgba(0,0,0,.5)] p-5 max-h-[calc(100vh-var(--header-h)-3rem)] overflow-auto">
               <p className="font-mono-tag text-[10px] text-slate mb-4">SOMMAIRE</p>
               <nav aria-label={`Sommaire — ${title}`}>
                 <ol className="space-y-1.5">

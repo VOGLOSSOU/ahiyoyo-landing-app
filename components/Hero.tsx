@@ -4,10 +4,10 @@ import HeroVisual from "./HeroVisual";
 
 export default function Hero() {
   return (
-    <section className="pt-16 relative overflow-hidden">
+    <section className="pt-(--header-h) relative overflow-hidden">
       <div className="grain" />
       <div className="absolute -top-28 -left-28 w-80 h-80 rounded-full bg-amber/10 blur-3xl pointer-events-none" />
-      <div className="relative flex flex-col lg:min-h-[calc(100svh-4rem)] lg:flex-row lg:items-center">
+      <div className="relative flex flex-col lg:min-h-[calc(100svh-var(--header-h))] lg:flex-row lg:items-center">
         <HeroVisual />
         <div className="relative w-full max-w-7xl mx-auto px-5 md:px-6 pt-14 pb-4 md:pt-20 lg:py-24 order-first">
           <Reveal>

@@ -534,3 +534,40 @@
 @media (prefers-reduced-motion: reduce) {
   .support-fab::after { animation: none; }
 }
+
+/* Fixed header height: one row on mobile, two rows from lg. Pages offset
+   their content with pt-(--header-h). */
+:root { --header-h: 4rem; }
+@media (min-width: 1024px) { :root { --header-h: 7.5rem; } }
+
+.nav-link {
+  position: relative;
+  padding: .5rem .6rem;
+  border-radius: 999px;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.nav-link:hover,
+.nav-link[aria-expanded="true"] {
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-amber) 14%, transparent);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--color-ink);
+}
+
+@media (min-width: 1280px) {
+  .nav-link { padding: .5rem .85rem; }
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: .6rem;
+  right: .6rem;
+  bottom: -.6rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-amber);
+}

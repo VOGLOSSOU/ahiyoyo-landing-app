@@ -32,7 +32,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen pt-(--header-h)">
         <BlogPageClient
           initialArticles={response.data}
           initialPage={response.page}

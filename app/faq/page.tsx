@@ -183,7 +183,7 @@ export default function FAQ() {
   return (
     <>
       <Navbar />
-      <section className="pt-16 overflow-hidden relative">
+      <section className="pt-(--header-h) overflow-hidden relative">
         <div className="grain" />
         <div className="max-w-4xl mx-auto px-5 md:px-6 py-14 md:py-20 text-center relative">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.1] mb-5">FAQ — Ahiyoyo</h1>
@@ -206,7 +206,7 @@ export default function FAQ() {
       </section>
 
       {categories.map((cat, idx) => (
-        <section key={cat.id} id={cat.id} className={`py-10 md:py-14 ${idx % 2 === 0 ? "" : "bg-paperAlt"} scroll-mt-20`}>
+        <section key={cat.id} id={cat.id} className={`py-10 md:py-14 ${idx % 2 === 0 ? "" : "bg-paperAlt"} scroll-mt-[calc(var(--header-h)+1rem)]`}>
           <div className="max-w-3xl mx-auto px-5 md:px-6">
             <div className="waybill divide-y divide-ink/5">
               {faqData[cat.id].map((item, i) => (

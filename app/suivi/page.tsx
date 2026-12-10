@@ -13,7 +13,7 @@ export default function TrackingPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen pt-(--header-h)">
         <Suspense fallback={<div className="min-h-[70vh] bg-paper" />}>
           <PublicTracking />
         </Suspense>

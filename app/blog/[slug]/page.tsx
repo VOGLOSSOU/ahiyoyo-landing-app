@@ -58,7 +58,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen pt-(--header-h)">
         <section className="max-w-6xl mx-auto px-5 md:px-6 py-10 md:py-16">
           <ArticleContent article={article} />
         </section>

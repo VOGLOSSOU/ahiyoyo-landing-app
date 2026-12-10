@@ -12,7 +12,7 @@ export default function PricingPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen pt-16">
+      <main className="min-h-screen pt-(--header-h)">
         <PublicPricing />
       </main>
       <Footer />
