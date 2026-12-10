@@ -16,7 +16,7 @@ export default function Tracking() {
   };
 
   return (
-    <section id="suivi" className="py-16 md:py-24 bg-paperAlt">
+    <section id="suivi" className="py-16 md:py-24 bg-paper-alt">
       <div className="max-w-4xl mx-auto px-5 md:px-6">
         <div className="text-center mb-10 md:mb-12">
           <Stamp variant="amber" className="mb-6">Suivi de commande</Stamp>

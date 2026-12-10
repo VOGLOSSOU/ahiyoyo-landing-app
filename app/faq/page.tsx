@@ -206,7 +206,7 @@ export default function FAQ() {
       </section>
 
       {categories.map((cat, idx) => (
-        <section key={cat.id} id={cat.id} className={`py-10 md:py-14 ${idx % 2 === 0 ? "" : "bg-paperAlt"} scroll-mt-[calc(var(--header-h)+1rem)]`}>
+        <section key={cat.id} id={cat.id} className={`py-10 md:py-14 ${idx % 2 === 0 ? "" : "bg-paper-alt"} scroll-mt-[calc(var(--header-h)+1rem)]`}>
           <div className="max-w-3xl mx-auto px-5 md:px-6">
             <div className="waybill divide-y divide-ink/5">
               {faqData[cat.id].map((item, i) => (

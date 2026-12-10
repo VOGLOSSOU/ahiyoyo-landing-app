@@ -180,7 +180,7 @@ function Timeline({ steps, currentIndex, dates, descriptions }: {
             <div className="relative flex justify-center">
               {index < steps.length - 1 && <div className={`absolute top-6 bottom-0 w-0.5 ${complete ? "bg-emerald-500" : "bg-ink/10"}`} />}
               <span className={`relative z-10 w-6 h-6 rounded-full flex items-center justify-center border-2 ${
-                complete ? "bg-emerald-500 border-emerald-500 text-white" : current ? "bg-amber border-amber text-[#111827]" : "bg-paperAlt border-ink/15 text-slate"
+                complete ? "bg-emerald-500 border-emerald-500 text-white" : current ? "bg-amber border-amber text-[#111827]" : "bg-paper-alt border-ink/15 text-slate"
               }`}>
                 {complete ? <i className="fa-solid fa-check text-[10px]" /> : current ? <span className="w-2 h-2 rounded-full bg-[#111827]" /> : null}
               </span>

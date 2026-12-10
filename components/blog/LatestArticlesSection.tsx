@@ -15,7 +15,7 @@ export default function LatestArticlesSection({ articles }: LatestArticlesSectio
   const latestArticles = articles.slice(0, 3);
 
   return (
-    <section className="py-16 md:py-24 bg-paperAlt border-y border-ink/5 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-paper-alt border-y border-ink/5 relative overflow-hidden">
       <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber/10 blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-5 md:px-6">
         <Reveal>

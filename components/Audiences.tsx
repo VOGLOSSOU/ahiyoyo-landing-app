@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import { whatsappUrl } from "@/lib/contact";
 
 const audiences = [
   { icon: "fa-store", title: "Commerçants", desc: "Approvisionnez votre boutique sans multiplier les intermédiaires." },
@@ -11,21 +12,35 @@ const audiences = [
 
 export default function Audiences() {
   return (
-    <section className="py-16 md:py-24 bg-paperAlt">
+    <section className="pt-16 md:pt-24 pb-12 md:pb-16 bg-paper-alt">
       <div className="max-w-6xl mx-auto px-5 md:px-6">
-        <Reveal className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+        <Reveal className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
           <h2 className="text-3xl md:text-4xl font-display font-bold leading-[1.25] mb-4">Une plateforme pensée pour ceux qui font <span className="hl hl-ink hl-d1">circuler</span> des produits.</h2>
           <p className="text-slate leading-relaxed">Que vous commenciez avec un carton ou pilotiez des flux réguliers, Ahiyoyo adapte son accompagnement à votre activité.</p>
         </Reveal>
         <Reveal stagger>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {audiences.map((audience) => (
-              <article key={audience.title} className="group rounded-2xl border border-ink/8 bg-paper p-5 flex items-start gap-4 hover:border-amber/35 transition-colors">
-                <span className="w-11 h-11 rounded-xl bg-amber/12 text-amber flex items-center justify-center flex-shrink-0 group-hover:bg-amber group-hover:text-[#111827] transition-colors"><i className={`fa-solid ${audience.icon}`} /></span>
-                <div><h3 className="font-display font-semibold mb-1.5">{audience.title}</h3><p className="text-slate text-xs leading-relaxed">{audience.desc}</p></div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+            {audiences.map((audience, index) => (
+              <article key={audience.title} className="audience-card group relative overflow-hidden rounded-2xl border border-ink/8 bg-paper p-6 md:p-7">
+                <div className="flex items-start justify-between mb-6">
+                  <span className="w-14 h-14 rounded-2xl bg-amber/15 text-amber flex items-center justify-center text-xl transition-all duration-300 group-hover:bg-amber group-hover:text-[#111827] group-hover:-rotate-6">
+                    <i className={`fa-solid ${audience.icon}`} aria-hidden="true" />
+                  </span>
+                  <span className="font-mono-tag text-xs text-slate/60 transition-colors group-hover:text-amber">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="font-display font-bold text-lg md:text-xl mb-2">{audience.title}</h3>
+                <p className="text-slate text-sm leading-relaxed">{audience.desc}</p>
               </article>
             ))}
           </div>
+        </Reveal>
+        <Reveal>
+          <p className="mt-8 md:mt-10 text-center text-sm text-slate">
+            Votre activité n’est pas dans la liste ?{" "}
+            <a href={whatsappUrl("Bonjour Ahiyoyo, je voudrais vous parler de mon activité.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-ink underline decoration-amber decoration-2 underline-offset-4 hover:decoration-[3px]">
+              Parlez-nous-en <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true" />
+            </a>
+          </p>
         </Reveal>
       </div>
     </section>

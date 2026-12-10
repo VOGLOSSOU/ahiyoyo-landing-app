@@ -12,7 +12,7 @@ export default function HowItWorks({ asPage = false }: { asPage?: boolean }) {
   const Heading = asPage ? "h1" : "h2";
 
   return (
-    <section className="py-12 sm:py-16 md:py-24 bg-paperAlt relative overflow-hidden">
+    <section className="py-12 sm:py-16 md:py-24 bg-paper-alt relative overflow-hidden">
       <div className="grain" />
       <div className="absolute -top-28 -right-24 w-80 h-80 rounded-full bg-amber/10 blur-3xl pointer-events-none" />
       <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-6 relative">
@@ -34,7 +34,7 @@ export default function HowItWorks({ asPage = false }: { asPage?: boolean }) {
             <div className="hidden lg:block absolute left-[12.5%] right-[12.5%] top-6 border-t-2 border-dashed border-amber/35" aria-hidden="true" />
             {steps.map((step) => (
               <article key={step.num} className="group relative grid grid-cols-[48px_minmax(0,1fr)] lg:block gap-3 sm:gap-4 lg:pt-16">
-                <div className="lg:absolute lg:top-0 lg:left-1/2 lg:-translate-x-1/2 relative z-10 w-12 h-12 rounded-full bg-navy border-4 border-paperAlt text-amber flex items-center justify-center shadow-lg group-hover:scale-105 transition"><i className={`fa-solid ${step.icon}`} /></div>
+                <div className="lg:absolute lg:top-0 lg:left-1/2 lg:-translate-x-1/2 relative z-10 w-12 h-12 rounded-full bg-navy border-4 border-paper-alt text-amber flex items-center justify-center shadow-lg group-hover:scale-105 transition"><i className={`fa-solid ${step.icon}`} /></div>
                 <div className="waybill border border-ink/8 h-full p-4 sm:p-5 md:p-6 !rounded-2xl lg:!rounded-[22px] !shadow-[0_16px_40px_-32px_rgba(0,0,0,.5)]">
                   <p className="font-mono-tag text-[9px] text-amber mb-3">ÉTAPE {step.num}</p>
                   <h3 className="font-display font-semibold text-lg mb-3">{step.title}</h3>

@@ -10,7 +10,7 @@ const places = [
 
 export default function Corridors() {
   return (
-    <section className="py-9 md:py-11 bg-paperAlt border-y border-ink/5">
+    <section className="py-9 md:py-11 bg-paper-alt border-y border-ink/5">
       <div className="max-w-7xl mx-auto px-5 md:px-6">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">

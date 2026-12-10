@@ -27,7 +27,7 @@ export default function CommentCaMarche() {
 
         <ClientSpace dark />
 
-        <section className="py-10 sm:py-14 md:py-18 bg-paperAlt border-y border-ink/5">
+        <section className="py-10 sm:py-14 md:py-18 bg-paper-alt border-y border-ink/5">
           <div className="max-w-6xl mx-auto px-4 sm:px-5 md:px-6">
             <div className="grid md:grid-cols-3 gap-3 sm:gap-5">
               {assurances.map((item) => (

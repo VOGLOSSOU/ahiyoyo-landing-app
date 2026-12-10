@@ -68,7 +68,7 @@ export default function PublicPricing() {
       <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2.5 mb-6" role="group" aria-label="Filtrer par mode de transport">
         {FILTERS.map(item => {
           const result = item.key === "tous" ? all : results[item.key];
-          return <button key={item.key} type="button" onClick={() => setFilter(item.key)} aria-pressed={filter === item.key} className={`flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${filter === item.key ? "bg-amber text-[#111827] border-amber shadow-sm" : "bg-paperAlt text-slate border-ink/10 hover:border-amber/50 hover:text-ink"}`}>
+          return <button key={item.key} type="button" onClick={() => setFilter(item.key)} aria-pressed={filter === item.key} className={`flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${filter === item.key ? "bg-amber text-[#111827] border-amber shadow-sm" : "bg-paper-alt text-slate border-ink/10 hover:border-amber/50 hover:text-ink"}`}>
             <i className={`fa-solid ${item.icon}`} aria-hidden="true" />{item.label}
             {!loading && !result.error && <span className="min-w-5 rounded-full bg-ink/5 px-1 text-xs">{result.entries.length}</span>}
           </button>;
@@ -156,7 +156,7 @@ function OfferCard({ entry }: { entry: OfferEntry }) {
 
 function CopyableSection({ label, text, copied, onCopy }: { label: string; text: string; copied: boolean; onCopy: () => void }) {
   return <div className="relative rounded-xl border border-ink/10 bg-paper p-4 pr-14">
-    <button type="button" onClick={onCopy} aria-label={copied ? "Copié !" : `Copier : ${label}`} className="absolute right-3 top-3 w-8 h-8 rounded-full border border-ink/10 bg-paperAlt hover:bg-amber/15"><i className={`fa-solid ${copied ? "fa-check text-emerald-600" : "fa-copy text-amber"}`} aria-hidden="true" /></button>
+    <button type="button" onClick={onCopy} aria-label={copied ? "Copié !" : `Copier : ${label}`} className="absolute right-3 top-3 w-8 h-8 rounded-full border border-ink/10 bg-paper-alt hover:bg-amber/15"><i className={`fa-solid ${copied ? "fa-check text-emerald-600" : "fa-copy text-amber"}`} aria-hidden="true" /></button>
     <p className="text-xs text-slate mb-2">{label}</p><p className="text-sm leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] select-text">{text}</p>
     {copied && <span role="status" className="text-xs text-emerald-600">Copié !</span>}
   </div>;

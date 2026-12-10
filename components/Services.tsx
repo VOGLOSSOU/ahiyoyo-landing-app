@@ -45,7 +45,7 @@ export default function Services() {
 
         <Reveal>
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-2 mb-6 sm:mb-7" role="tablist" aria-label="Choisir un objectif">
-            {journeys.map((journey) => <button key={journey.id} type="button" role="tab" aria-selected={activeId === journey.id} aria-controls="journey-panel" onClick={() => setActiveId(journey.id)} className={`min-w-0 rounded-xl sm:rounded-full border px-3 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition ${activeId === journey.id ? "bg-amber border-amber text-[#111827] shadow-sm" : "bg-paperAlt border-ink/10 text-slate hover:text-ink hover:border-amber/40"}`}><i className={`fa-solid ${journey.icon} mr-1.5 sm:mr-2`} />{journey.label}</button>)}
+            {journeys.map((journey) => <button key={journey.id} type="button" role="tab" aria-selected={activeId === journey.id} aria-controls="journey-panel" onClick={() => setActiveId(journey.id)} className={`min-w-0 rounded-xl sm:rounded-full border px-3 sm:px-5 py-3 text-xs sm:text-sm font-semibold transition ${activeId === journey.id ? "bg-amber border-amber text-[#111827] shadow-sm" : "bg-paper-alt border-ink/10 text-slate hover:text-ink hover:border-amber/40"}`}><i className={`fa-solid ${journey.icon} mr-1.5 sm:mr-2`} />{journey.label}</button>)}
           </div>
 
           <div id="journey-panel" role="tabpanel" className="waybill border border-ink/8 p-5 sm:p-8 md:p-10 !rounded-2xl sm:!rounded-[22px]">

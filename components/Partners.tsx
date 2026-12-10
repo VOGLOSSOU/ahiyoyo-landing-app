@@ -30,7 +30,7 @@ function PartnerGroup({ duplicate = false }: { duplicate?: boolean }) {
 
 export default function Partners() {
   return (
-    <section className="py-16 md:py-20 bg-paperAlt border-y border-ink/5 overflow-hidden">
+    <section className="py-16 md:py-20 bg-paper-alt border-y border-ink/5 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 md:px-6 text-center mb-10 md:mb-12">
         <Reveal>
           <h2 className="text-2xl md:text-3xl font-display font-bold mb-3">Ils nous <span className="hl hl-amber hl-d1">accompagnent</span></h2>

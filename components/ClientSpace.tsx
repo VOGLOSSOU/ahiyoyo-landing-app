@@ -17,14 +17,14 @@ export default function ClientSpace({ dark = false }: { dark?: boolean }) {
             <div>
               <h2 className="text-[1.8rem] sm:text-3xl md:text-4xl font-display font-bold leading-tight mb-5">Une vue claire sur ce qui compte maintenant.</h2>
               <p className={`text-sm sm:text-base leading-relaxed mb-7 sm:mb-8 ${dark ? "text-white/60" : "text-slate"}`}>L’application Ahiyoyo rassemble les opérations, documents et mises à jour qui concernent votre activité — sans vous obliger à chercher l’information dans plusieurs conversations.</p>
-              <div className="grid sm:grid-cols-2 gap-3 mb-8">{tools.map((tool) => <div key={tool.title} className={`flex items-center gap-3 rounded-xl border p-3.5 ${dark ? "border-white/10 bg-white/5" : "border-ink/8 bg-paperAlt"}`}><span className="w-9 h-9 rounded-lg bg-amber/12 text-amber flex items-center justify-center flex-shrink-0"><i className={`fa-solid ${tool.icon} text-sm`} /></span><div><p className="font-display font-semibold text-sm">{tool.title}</p><p className={`text-[10px] mt-0.5 ${dark ? "text-white/50" : "text-slate"}`}>{tool.desc}</p></div></div>)}</div>
+              <div className="grid sm:grid-cols-2 gap-3 mb-8">{tools.map((tool) => <div key={tool.title} className={`flex items-center gap-3 rounded-xl border p-3.5 ${dark ? "border-white/10 bg-white/5" : "border-ink/8 bg-paper-alt"}`}><span className="w-9 h-9 rounded-lg bg-amber/12 text-amber flex items-center justify-center flex-shrink-0"><i className={`fa-solid ${tool.icon} text-sm`} /></span><div><p className="font-display font-semibold text-sm">{tool.title}</p><p className={`text-[10px] mt-0.5 ${dark ? "text-white/50" : "text-slate"}`}>{tool.desc}</p></div></div>)}</div>
               <a href="https://app.ahiyoyo.com" className="inline-flex items-center gap-2 text-sm font-semibold text-amber hover:underline">Accéder à mon compte <i className="fa-solid fa-arrow-up-right-from-square text-xs" /></a>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
             <div className={`rounded-2xl sm:rounded-[1.75rem] p-2.5 sm:p-5 shadow-2xl shadow-black/25 ${dark ? "bg-[#090b10] border border-white/10" : "bg-navy"}`}>
-              <div className="rounded-2xl bg-paperAlt border border-white/10 overflow-hidden">
+              <div className="rounded-2xl bg-paper-alt border border-white/10 overflow-hidden">
                 <div className="h-12 px-4 flex items-center justify-between border-b border-ink/8"><div className="flex gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-postal/60" /><span className="w-2.5 h-2.5 rounded-full bg-amber" /><span className="w-2.5 h-2.5 rounded-full bg-emerald-500/60" /></div><span className="font-mono-tag text-[8px] text-slate">APP.AHIYOYO.COM</span></div>
                 <div className="p-4 sm:p-7">
                   <div className="flex items-start justify-between gap-3 mb-5 sm:mb-6"><div className="min-w-0"><p className="text-xs text-slate">Bonjour,</p><h3 className="font-display font-bold text-lg sm:text-xl leading-tight mt-1">Votre activité en un coup d’œil</h3></div><span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-amber text-[#111827] flex items-center justify-center flex-shrink-0"><i className="fa-solid fa-user text-sm" /></span></div>

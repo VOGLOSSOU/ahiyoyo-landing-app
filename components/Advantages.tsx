@@ -11,7 +11,7 @@ const advantages = [
 
 export default function Advantages() {
   return (
-    <section id="avantages" className="py-16 md:py-24 bg-paperAlt">
+    <section id="avantages" className="py-16 md:py-24 bg-paper-alt">
       <div className="max-w-5xl mx-auto px-5 md:px-6">
         <div className="text-center mb-14 md:mb-16">
           <h2 className="text-2xl md:text-3xl font-display font-bold">Pourquoi choisir Ahiyoyo ?</h2>

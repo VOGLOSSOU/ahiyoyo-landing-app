@@ -79,7 +79,7 @@ export default function ShipmentPreviewCard() {
           <div key={step.label} className="grid grid-cols-[24px_1fr] gap-3 min-h-12">
             <div className="relative flex justify-center">
               {stepIndex < shipmentSteps.length - 1 && <span className={`absolute top-5 bottom-0 w-px ${step.done ? "bg-emerald-500" : "bg-ink/10"}`} />}
-              <span className={`relative z-10 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center ${step.done ? "bg-emerald-500 text-white" : step.current ? "bg-amber text-[#111827]" : "border border-ink/15 bg-paperAlt"}`}>{step.done && <i className="fa-solid fa-check text-[8px]" />}{step.current && <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />}</span>
+              <span className={`relative z-10 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center ${step.done ? "bg-emerald-500 text-white" : step.current ? "bg-amber text-[#111827]" : "border border-ink/15 bg-paper-alt"}`}>{step.done && <i className="fa-solid fa-check text-[8px]" />}{step.current && <span className="w-1.5 h-1.5 rounded-full bg-[#111827]" />}</span>
             </div>
             <p className={`text-sm pb-5 ${step.current ? "font-semibold text-ink" : "text-slate"}`}>{step.label}</p>
           </div>

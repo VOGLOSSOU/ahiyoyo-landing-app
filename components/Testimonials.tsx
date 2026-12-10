@@ -53,7 +53,7 @@ function TestimonialGroup({ duplicate = false }: { duplicate?: boolean }) {
 
 export default function Testimonials() {
   return (
-    <section id="temoignages" className="py-16 md:py-28 overflow-hidden">
+    <section id="temoignages" className="py-16 md:py-24 overflow-hidden">
       <div className="max-w-4xl mx-auto px-5 md:px-6">
         <Reveal className="text-center mb-14 md:mb-20 max-w-2xl mx-auto">
           <h2 className="text-3xl md:text-4xl font-display font-bold leading-[1.25] mb-4">Ce que disent nos <span className="hl hl-amber hl-d1">clients</span></h2>

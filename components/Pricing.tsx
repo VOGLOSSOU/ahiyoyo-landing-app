@@ -12,7 +12,7 @@ const importantNote = "Les adresses d'entrepôts s'affichent avec des instructio
 
 export default function Pricing() {
   return (
-    <section id="tarifs" className="py-16 md:py-24 bg-paperAlt">
+    <section id="tarifs" className="pb-16 md:pb-24 bg-paper-alt">
       <div className="max-w-7xl mx-auto px-5 md:px-6">
         <Reveal>
           <div className="rounded-[1.75rem] bg-navy text-white relative overflow-hidden p-7 sm:p-10 md:p-14 text-center">
