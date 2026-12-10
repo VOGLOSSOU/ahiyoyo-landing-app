@@ -21,8 +21,8 @@ export default function LatestArticlesSection({ articles }: LatestArticlesSectio
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight">
-                Nos derniers conseils pour aller plus loin.
+              <h2 className="text-3xl md:text-4xl font-display font-bold leading-[1.25]">
+                Nos derniers <span className="hl hl-ink hl-d1">conseils</span> pour aller plus loin.
               </h2>
               <p className="text-slate mt-4 leading-relaxed">
                 Guides pratiques, méthodes et actualités pour mieux acheter, vendre et expédier à l’international.

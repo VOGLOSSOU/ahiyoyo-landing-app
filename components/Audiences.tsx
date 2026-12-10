@@ -13,10 +13,10 @@ export default function Audiences() {
   return (
     <section className="py-16 md:py-24 bg-paperAlt">
       <div className="max-w-6xl mx-auto px-5 md:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight mb-4">Une plateforme pensée pour ceux qui font circuler des produits.</h2>
+        <Reveal className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <h2 className="text-3xl md:text-4xl font-display font-bold leading-[1.25] mb-4">Une plateforme pensée pour ceux qui font <span className="hl hl-ink hl-d1">circuler</span> des produits.</h2>
           <p className="text-slate leading-relaxed">Que vous commenciez avec un carton ou pilotiez des flux réguliers, Ahiyoyo adapte son accompagnement à votre activité.</p>
-        </div>
+        </Reveal>
         <Reveal stagger>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {audiences.map((audience) => (

@@ -33,7 +33,7 @@ export default function Partners() {
     <section className="py-16 md:py-20 bg-paperAlt border-y border-ink/5 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 md:px-6 text-center mb-10 md:mb-12">
         <Reveal>
-          <h2 className="text-2xl md:text-3xl font-display font-bold mb-3">Ils nous accompagnent</h2>
+          <h2 className="text-2xl md:text-3xl font-display font-bold mb-3">Ils nous <span className="hl hl-amber hl-d1">accompagnent</span></h2>
           <p className="text-slate text-sm md:text-base max-w-xl mx-auto leading-relaxed">Des organisations qui soutiennent l’innovation, l’entrepreneuriat et le développement d’Ahiyoyo.</p>
         </Reveal>
       </div>

@@ -1,9 +1,11 @@
+import Reveal from "./Reveal";
+
 export default function ContactCTA() {
   return (
     <section id="contact" className="py-16 md:py-28 bg-navy text-white relative overflow-hidden">
       <div className="grain" />
       <div className="max-w-4xl mx-auto px-5 md:px-6 text-center relative">
-        <h2 className="text-3xl md:text-5xl font-display font-bold mb-5">Prêt à lancer votre prochaine commande ?</h2>
+        <Reveal><h2 className="text-3xl md:text-5xl font-display font-bold leading-[1.2] mb-5">Prêt à lancer votre prochaine <span className="hl hl-amber hl-d1">commande</span> ?</h2></Reveal>
         <p className="text-white/60 text-base md:text-lg mb-11 max-w-xl mx-auto">
           Envoyez-nous vos besoins, notre équipe vous guide jusqu&apos;à la livraison finale.
           Créez votre compte gratuitement ou contactez-nous pour toute question.

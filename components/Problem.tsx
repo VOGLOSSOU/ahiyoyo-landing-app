@@ -15,7 +15,7 @@ export default function Problem() {
       <div className="grain" />
       <div className="max-w-5xl mx-auto px-5 md:px-6 relative">
         <Reveal>
-          <h2 className="text-3xl md:text-4xl font-display font-bold leading-tight mb-12 md:mb-16 text-center"><span className="text-amber">Ahiyoyo</span> remplace plusieurs intermédiaires</h2>
+          <h2 className="text-3xl md:text-4xl font-display font-bold leading-[1.25] mb-12 md:mb-16 text-center"><span className="hl hl-amber hl-d1">Ahiyoyo</span> remplace plusieurs intermédiaires</h2>
 
           <div className="grid md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-10 items-center">
             <div className="space-y-3">
