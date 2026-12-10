@@ -13,10 +13,10 @@ export default function Hero() {
           <Reveal>
             <div className="max-w-xl">
               <h1 className="text-[2.65rem] sm:text-5xl md:text-6xl lg:text-[4rem] xl:text-[4.35rem] font-display font-bold leading-[1.03] tracking-[-.035em] mb-7">
-                Achetez, vendez et expédiez <span className="text-amber">à l’international depuis l’Afrique.</span>
+                Achetez, vendez et expédiez à <span className="hl">l’international</span> depuis <span className="hl hl-delay">l’Afrique</span>.
               </h1>
               <p className="text-slate text-base md:text-lg leading-relaxed max-w-xl mb-9">
-                Gardez un œil sur toutes vos activités commerciales avec le reste du monde : du paiement jusqu’à la livraison, sans les tracas habituels.
+                Gardez un œil sur toutes vos activités commerciales avec le reste du monde : <strong className="font-semibold text-ink">du paiement jusqu’à la livraison</strong>, sans les tracas habituels.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
                 <Link href="/suivi" className="btn-primary inline-flex items-center justify-center bg-amber text-[#111827] font-semibold px-7 py-4 rounded-full text-sm">

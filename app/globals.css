@@ -537,3 +537,26 @@
 
 /* Fixed header height. Pages offset their content with pt-(--header-h). */
 :root { --header-h: 4rem; }
+
+/* Highlighted keywords in headings: an amber marker stroke drawn behind the
+   word, dark text on top so it reads in light and dark themes. */
+.hl {
+  color: #111827;
+  padding: 0 .16em;
+  margin: 0 -.02em;
+  border-radius: .16em;
+  background-image: linear-gradient(var(--color-amber), var(--color-amber));
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hl-draw .7s cubic-bezier(.65, 0, .35, 1) .35s both;
+}
+
+.hl-delay { animation-delay: .7s; }
+
+@keyframes hl-draw {
+  from { background-size: 0% 100%; color: inherit; }
+  to { background-size: 100% 100%; color: #111827; }
+}
