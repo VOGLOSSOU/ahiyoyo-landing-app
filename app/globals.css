@@ -591,32 +591,15 @@
   color: var(--color-slate);
 }
 
-/* Audience cards: lift and an amber bar that grows along the bottom edge. */
+/* Audience cards: lift on hover. */
 .audience-card {
   transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-}
-
-.audience-card::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 4px;
-  width: 100%;
-  background: var(--color-amber);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .4s ease;
 }
 
 .audience-card:hover {
   transform: translateY(-4px);
   border-color: color-mix(in srgb, var(--color-amber) 45%, transparent);
   box-shadow: 0 22px 40px -26px rgba(0,0,0,.35);
-}
-
-.audience-card:hover::after {
-  transform: scaleX(1);
 }
 
 @media (prefers-reduced-motion: reduce) {

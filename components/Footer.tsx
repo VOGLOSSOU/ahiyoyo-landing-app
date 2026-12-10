@@ -136,7 +136,7 @@ export default function Footer() {
 
         <div className="mt-14 md:mt-16 py-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-white/45">
           <p>
-            © {new Date().getFullYear()} <span className="text-white/70 font-semibold">NEW MARKETS TECHNOLOGIES</span>. Tous droits réservés.
+            © {new Date().getFullYear()} <span className="text-white/70 font-semibold">NEW MARKETS TECHNOLOGIES SAS</span>. Tous droits réservés.
           </p>
           <a href="https://app.ahiyoyo.com" className="inline-flex items-center gap-2 text-white/70 hover:text-amber transition font-semibold">
             <i className="fa-solid fa-user text-xs" aria-hidden="true" />Accéder à mon compte
