@@ -538,25 +538,36 @@
 /* Fixed header height. Pages offset their content with pt-(--header-h). */
 :root { --header-h: 4rem; }
 
-/* Highlighted keywords in headings: an amber marker stroke drawn behind the
-   word, dark text on top so it reads in light and dark themes. */
+/* Highlighted keywords in headings: each word sits in its own block, tilted
+   so it rises to the right (as if sliding down from right to left).
+   hl-ink follows the text colour (inverts in dark mode), hl-amber is the brand
+   accent. hl-d1..d5 stagger the entrance. */
 .hl {
-  color: #111827;
-  padding: 0 .16em;
-  margin: 0 -.02em;
-  border-radius: .16em;
-  background-image: linear-gradient(var(--color-amber), var(--color-amber));
-  background-repeat: no-repeat;
-  background-position: 0 50%;
-  background-size: 100% 100%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  animation: hl-draw .7s cubic-bezier(.65, 0, .35, 1) .35s both;
+  display: inline-block;
+  padding: .02em .16em .06em;
+  margin: .05em 0;
+  border-radius: .14em;
+  transform: rotate(-3deg);
+  animation: hl-in .65s cubic-bezier(.34, 1.5, .64, 1) both;
 }
 
-.hl-delay { animation-delay: .7s; }
+.hl-ink {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
 
-@keyframes hl-draw {
-  from { background-size: 0% 100%; color: inherit; }
-  to { background-size: 100% 100%; color: #111827; }
+.hl-amber {
+  background: var(--color-amber);
+  color: #111827;
+}
+
+.hl-d1 { animation-delay: .25s; }
+.hl-d2 { animation-delay: .4s; }
+.hl-d3 { animation-delay: .55s; }
+.hl-d4 { animation-delay: .75s; }
+.hl-d5 { animation-delay: .95s; }
+
+@keyframes hl-in {
+  from { opacity: 0; transform: translateY(.18em) rotate(0deg) scale(.94); }
+  to { opacity: 1; transform: rotate(-3deg); }
 }
