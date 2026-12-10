@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import ScrollToTop from "@/components/ScrollToTop";
+import SupportWidget from "@/components/SupportWidget";
 import { ThemeProvider } from "./theme-provider";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
           <ScrollToTop />
+          <SupportWidget />
         </ThemeProvider>
       </body>
     </html>

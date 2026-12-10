@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/app/theme-provider";
+import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL, whatsappUrl } from "@/lib/contact";
 
 function ThemeToggleButton({ className = "" }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
@@ -108,6 +109,20 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2 mr-1 xl:mr-2">
+            <a href={SUPPORT_PHONE_TEL} className="group flex items-center gap-2.5" aria-label={`Appeler le service client au ${SUPPORT_PHONE_DISPLAY}`}>
+              <span className="w-10 h-10 rounded-full bg-amber text-[#111827] flex items-center justify-center shadow-md shadow-amber/30 transition-transform group-hover:-translate-y-0.5">
+                <i className="fa-solid fa-phone-volume text-sm" aria-hidden="true" />
+              </span>
+              <span className="hidden xl:block leading-tight">
+                <span className="block font-display font-bold text-sm text-ink whitespace-nowrap">{SUPPORT_PHONE_DISPLAY}</span>
+                <span className="block text-[11px] text-slate">Service client</span>
+              </span>
+            </a>
+            <a href={whatsappUrl()} target="_blank" rel="noreferrer" aria-label="Écrire au service client sur WhatsApp" className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center transition-transform hover:-translate-y-0.5">
+              <i className="fa-brands fa-whatsapp text-lg" aria-hidden="true" />
+            </a>
+          </div>
           <ThemeToggleButton className="hidden sm:flex" />
           <a href="https://app.ahiyoyo.com" aria-label="Mon compte Ahiyoyo" className="btn-primary bg-navy text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 md:px-5 py-2.5 rounded-full whitespace-nowrap">
             <i className="fa-solid fa-user sm:mr-2" /><span className="hidden sm:inline">Mon compte</span>
@@ -152,6 +167,14 @@ export default function Navbar() {
               <p className="font-mono-tag text-[9px] text-slate px-1 py-2">LÉGAL</p>
               <Link href="/cgu" className="flex items-center gap-3 py-3 hover:text-ink" onClick={closeMenu}><i className="fa-solid fa-file-contract text-amber w-4" />Conditions générales</Link>
               <Link href="/confidentialite" className="flex items-center gap-3 py-3 hover:text-ink" onClick={closeMenu}><i className="fa-solid fa-shield-halved text-amber w-4" />Politique de confidentialité</Link>
+            </div>
+            <div className="border-t border-ink/8 mt-2 pt-2">
+              <p className="font-mono-tag text-[9px] text-slate px-1 py-2">SERVICE CLIENT</p>
+              <div className="grid grid-cols-2 gap-2 py-1">
+                <a href={SUPPORT_PHONE_TEL} className="flex items-center justify-center gap-2 rounded-full bg-amber text-[#111827] px-4 py-3 font-semibold" onClick={closeMenu}><i className="fa-solid fa-phone-volume" />Appeler</a>
+                <a href={whatsappUrl()} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white px-4 py-3 font-semibold" onClick={closeMenu}><i className="fa-brands fa-whatsapp" />WhatsApp</a>
+              </div>
+              <p className="text-center text-xs text-slate pt-1">{SUPPORT_PHONE_DISPLAY}</p>
             </div>
             <a href="https://app.ahiyoyo.com" className="flex items-center justify-center gap-2 mt-4 bg-navy text-white rounded-full px-5 py-3 font-semibold" onClick={closeMenu}><i className="fa-solid fa-user" />Mon compte</a>
           </div>

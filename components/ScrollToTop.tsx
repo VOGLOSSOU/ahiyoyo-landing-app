@@ -24,7 +24,7 @@ export default function ScrollToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Remonter en haut de la page"
-      className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-amber text-[#111827] flex items-center justify-center shadow-lg shadow-black/15 hover:bg-amber/90 transition"
+      className="fixed bottom-[5.5rem] right-6 md:bottom-24 md:right-7 z-40 w-11 h-11 rounded-full bg-paper-alt border border-ink/10 text-ink flex items-center justify-center shadow-lg shadow-black/15 hover:-translate-y-0.5 transition"
     >
       <i className="fa-solid fa-arrow-up" />
     </button>
