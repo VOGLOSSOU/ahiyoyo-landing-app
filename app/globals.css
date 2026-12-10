@@ -631,3 +631,29 @@
 .testimonial-card:hover {
   transform: translateY(-6px) rotate(0deg);
 }
+
+/* Footer: perforated tear line on top, animated link underline, faded wordmark. */
+.footer-perforation {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--color-amber) 0 18px, transparent 18px 28px);
+}
+
+.footer-link {
+  background: linear-gradient(var(--color-amber), var(--color-amber)) 0 100% / 0 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: color .2s ease, background-size .3s ease;
+}
+
+.footer-link:hover {
+  background-size: 100% 1.5px;
+}
+
+.footer-wordmark {
+  font-size: clamp(4rem, 15vw, 13rem);
+  margin-top: -.15em;
+  margin-bottom: -.3em;
+  background: linear-gradient(to bottom, rgba(255,255,255,.07), rgba(255,255,255,0) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
