@@ -23,8 +23,8 @@ export default async function Home() {
       <Hero />
       <Corridors />
       <Partners />
-      <ServicePaths />
       <MarketplaceSection />
+      <ServicePaths />
       <Problem />
       <Audiences />
       <Pricing />
