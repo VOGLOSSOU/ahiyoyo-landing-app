@@ -18,8 +18,8 @@ export default function Hero() {
                 <span className="truncate"><span className="font-semibold text-ink">Découvrez Ahiyoyo Market</span><span className="hidden sm:inline text-slate"> · Bons plans et Made in Africa</span></span>
                 <i className="fa-solid fa-arrow-right text-[10px] text-ink transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
-              <h1 className="text-[2.65rem] sm:text-5xl md:text-6xl lg:text-[3.6rem] xl:text-[3.9rem] font-display font-bold leading-[1.14] tracking-[-.035em] mb-7">
-                <span className="hl hl-ink hl-d1">Achetez</span>, <span className="hl hl-ink hl-d2">vendez</span> <span className="hl-link">et</span> <span className="hl hl-ink hl-d3">expédiez</span> <span className="hl-link">à</span> <span className="hl hl-amber hl-d4">l’international</span> <span className="hl-link">depuis</span> <span className="hl hl-amber hl-d5">l’Afrique</span>.
+              <h1 className="text-[2.65rem] sm:text-5xl md:text-6xl lg:text-[3.75rem] xl:text-[4.1rem] font-display font-bold leading-[1.06] tracking-[-.035em] mb-7">
+                Achetez, vendez et expédiez <span className="hero-marker">à&nbsp;l’international</span> depuis l’Afrique.
               </h1>
               <p className="text-slate text-base md:text-lg leading-relaxed max-w-xl mb-9">
                 Gardez un œil sur toutes vos activités commerciales avec le reste du monde : <strong className="font-semibold text-ink">du paiement jusqu’à la livraison</strong>, sans les tracas habituels.

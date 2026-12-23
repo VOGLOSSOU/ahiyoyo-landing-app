@@ -37,23 +37,22 @@ export default function TrackingBar({ size = "sm", className = "", onSubmitted }
   const large = size === "lg";
   return (
     <form role="search" onSubmit={submit}
-      className={`flex min-w-0 items-center gap-1 rounded-xl border border-ink/12 bg-paper-alt pr-1 transition focus-within:border-amber ${large ? "h-14 rounded-2xl shadow-sm" : "h-11"} ${className}`}>
+      className={`flex min-w-0 items-center rounded-xl border border-ink/10 bg-paper-alt pr-1.5 transition focus-within:border-amber ${large ? "h-14 rounded-2xl" : "h-12"} ${className}`}>
       <div className="relative shrink-0 text-accent">
         <label htmlFor={`${id}-kind`} className="sr-only">Type de suivi</label>
         <select id={`${id}-kind`} value={kind} onChange={(event) => setKind(event.target.value as TrackingKind)}
-          className={`appearance-none bg-transparent! pl-3 pr-7 font-semibold outline-none ${large ? "h-14 text-base" : "h-11 text-sm"} ${kind === "commande" ? (large ? "w-[132px]" : "w-[118px]") : (large ? "w-[88px]" : "w-[78px]")}`}>
+          className={`h-full appearance-none bg-transparent! pl-4 pr-8 font-bold outline-none ${large ? "text-base" : "text-[15px]"} ${kind === "commande" ? "w-[136px]" : "w-[92px]"}`}>
           <option value="colis">Colis</option>
           <option value="commande">Commande</option>
         </select>
-        <i className="fa-solid fa-chevron-down pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[10px]" aria-hidden="true" />
+        <i className="fa-solid fa-chevron-down pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs" aria-hidden="true" />
       </div>
       <label htmlFor={`${id}-q`} className="sr-only">{kind === "commande" ? "Numéro de commande" : "Numéro de colis"}</label>
       <input id={`${id}-q`} value={query} onChange={(event) => setQuery(event.target.value)} required autoComplete="off"
-        placeholder={large ? (kind === "commande" ? "Ex : CMD-2606-0042" : "Ex : AHY-2508-7K3Q") : "Numéro à suivre"}
-        className={`min-w-0 flex-1 bg-transparent! text-ink outline-none placeholder:text-slate ${large ? "text-base" : "text-sm"}`} />
-      <button type="submit" aria-label="Lancer le suivi"
-        className={`grid shrink-0 place-items-center rounded-lg text-accent transition hover:bg-tint ${large ? "h-11 w-11 bg-amber text-[#111827]! hover:bg-amber hover:brightness-105" : "h-9 w-9"}`}>
-        <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
+        placeholder="Numéro à suivre"
+        className={`h-full min-w-0 flex-1 bg-transparent! pl-1 text-ink outline-none placeholder:text-slate ${large ? "text-base" : "text-[15px]"}`} />
+      <button type="submit" aria-label="Lancer le suivi" className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-accent transition hover:bg-tint">
+        <i className="fa-solid fa-magnifying-glass text-[17px]" aria-hidden="true" />
       </button>
     </form>
   );

@@ -25,7 +25,7 @@ function ThemeToggleButton({ className = "" }: { className?: string }) {
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"start" | "activities" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"start" | null>(null);
 
   useEffect(() => {
     const closeOnOutsideClick = (event: PointerEvent) => {
@@ -56,7 +56,7 @@ export default function Navbar() {
     setOpenDropdown(null);
   };
 
-  const toggleDropdown = (dropdown: "start" | "activities") => {
+  const toggleDropdown = (dropdown: "start") => {
     setOpenDropdown((current) => current === dropdown ? null : dropdown);
   };
 
@@ -68,12 +68,11 @@ export default function Navbar() {
           <Image src="/ahiyoyo.png" alt="Ahiyoyo" width={512} height={167} priority className="h-8 w-auto" />
         </Link>
 
-        <Suspense fallback={<div className="hidden xl:block flex-1 min-w-[200px] max-w-[320px]" />}>
-          <TrackingBar className="hidden xl:flex flex-1 min-w-[200px] max-w-[320px]" />
+        <Suspense fallback={<div className="hidden lg:block flex-1 min-w-[220px] max-w-[460px]" />}>
+          <TrackingBar className="hidden lg:flex flex-1 min-w-[220px] max-w-[460px]" />
         </Suspense>
 
         <div className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm font-medium text-slate whitespace-nowrap">
-          <Link href="/suivi" className="xl:hidden hover:text-ink transition-colors">Suivi</Link>
           <Link href="/tarifs" className="hover:text-ink transition-colors">Expédier</Link>
           <a href={MARKET_URL} className="group inline-flex items-center gap-1.5 hover:text-ink transition-colors">
             Marketplace
@@ -81,7 +80,6 @@ export default function Navbar() {
             <span className="hidden xl:inline rounded-full bg-amber text-[#111827] text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 leading-none transition-transform group-hover:-rotate-6">Nouveau</span>
           </a>
           <Link href="/blog" className="hover:text-ink transition-colors">Blog</Link>
-          <Link href="/faq" className="hover:text-ink transition-colors">FAQ</Link>
           <div className="relative group/dropdown">
             <button type="button" onClick={() => toggleDropdown("start")} className="flex items-center gap-2 hover:text-ink transition-colors" aria-expanded={openDropdown === "start"} aria-haspopup="menu">
               Démarrer <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${openDropdown === "start" ? "rotate-180" : ""}`} />
@@ -94,18 +92,6 @@ export default function Navbar() {
               </div>
             </div>
           </div>
-          <div className="relative group/dropdown">
-            <button type="button" onClick={() => toggleDropdown("activities")} className="flex items-center gap-2 hover:text-ink transition-colors" aria-expanded={openDropdown === "activities"} aria-haspopup="menu">
-              Mes activités <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${openDropdown === "activities" ? "rotate-180" : ""}`} />
-            </button>
-            <div className={`absolute top-full right-0 pt-4 w-56 transition-[opacity,visibility] duration-150 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto ${openDropdown === "activities" ? "visible opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`} role="menu">
-              <div className="waybill border border-ink/10 !rounded-xl !shadow-lg p-2">
-                <a href="https://app.ahiyoyo.com/mes-devis" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-file-invoice text-amber w-4" />Mes devis</a>
-                <a href="https://app.ahiyoyo.com/mes-commandes" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-cart-shopping text-amber w-4" />Mes commandes</a>
-                <a href="https://app.ahiyoyo.com/mes-colis" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-box-open text-amber w-4" />Mes colis</a>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -113,7 +99,7 @@ export default function Navbar() {
             <span className="w-10 h-10 rounded-full bg-amber text-[#111827] flex items-center justify-center shadow-md shadow-amber/30 transition-transform group-hover:-translate-y-0.5">
               <i className="fa-solid fa-phone-volume text-sm" aria-hidden="true" />
             </span>
-            <span className="leading-tight">
+            <span className="hidden xl:block leading-tight">
               <span className="block font-display font-bold text-sm text-ink whitespace-nowrap">{SUPPORT_PHONE_DISPLAY}</span>
               <span className="block text-[11px] text-slate whitespace-nowrap">Nous vous écoutons</span>
             </span>

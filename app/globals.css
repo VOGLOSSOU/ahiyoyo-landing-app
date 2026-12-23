@@ -588,12 +588,15 @@
   to { opacity: 1; transform: rotate(-3deg); }
 }
 
-/* Small linking words between highlighted keywords ("et", "à"). */
-.hl-link {
-  font-size: .55em;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--color-slate);
+/* Hero title: one flat amber marker stroke under the key phrase. */
+.hero-marker {
+  background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--color-amber) 70%, transparent) 60%, color-mix(in srgb, var(--color-amber) 70%, transparent) 90%, transparent 90%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.dark .hero-marker {
+  background-image: linear-gradient(transparent 60%, color-mix(in srgb, var(--color-amber) 45%, transparent) 60%, color-mix(in srgb, var(--color-amber) 45%, transparent) 90%, transparent 90%);
 }
 
 /* Audience cards: lift on hover. */
