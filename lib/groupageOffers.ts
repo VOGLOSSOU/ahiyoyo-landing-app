@@ -1,4 +1,6 @@
 export type OfferKind = "maritime" | "air";
+export type PriceTier = { id?: number; ordre?: number; pourcentageMin: number; pourcentageMax: number; prixParCbm?: number | string | null; prixParKg?: number | string | null };
+export type PaymentTerms = { acomptePourcentage: number; echeanceSolde: string; moyensAcceptes: string[] };
 export type PublicOffer = {
   id: string;
   titre?: string;
@@ -16,6 +18,17 @@ export type PublicOffer = {
   volumeMinimumCbm?: number | string | null;
   volumeDisponibleCbm?: number | string | null;
   poidsDisponibleKg?: number | string | null;
+  dateOuverture?: string | null;
+  conditions?: string | null;
+  conditionsPaiement?: PaymentTerms | null;
+  capaciteCbm?: number | string | null;
+  volumeRempliCbm?: number | string | null;
+  capaciteKg?: number | string | null;
+  poidsRempliKg?: number | string | null;
+  poidsMinimumKg?: number | string | null;
+  pourcentageRemplissage?: number | string | null;
+  signalRemplissage?: string | null;
+  paliersTarifaires?: PriceTier[] | null;
 };
 export type OfferEntry = { kind: OfferKind; offer: PublicOffer };
 export const OFFER_ENDPOINTS: Record<OfferKind, string> = {
@@ -43,8 +56,11 @@ export function canUseOffer(entry: OfferEntry) {
   return !!offer.id && offer.statut === "OUVERT" && offer.visiblePubliquement !== false && !!corridor?.paysDepart && !!corridor.villeDepart && !!corridor.paysDestination && !!corridor.villeDestination && currentPrice(entry) !== null && Number.isFinite(remaining) && remaining > 0;
 }
 
-export function signupUrl({ kind, offer }: OfferEntry) {
-  return `${APPLICATION_URL}/expedier-colis?${kind === "maritime" ? "offre" : "offreAerienne"}=${encodeURIComponent(offer.id)}`;
+export function signupUrl({ kind, offer }: OfferEntry, quantity?: number, promoCode?: string) {
+  const params = [`${kind === "maritime" ? "offre" : "offreAerienne"}=${encodeURIComponent(offer.id)}`];
+  if (quantity !== undefined && Number.isFinite(quantity) && quantity > 0) params.push(`quantite=${encodeURIComponent(quantity)}`);
+  if (promoCode?.trim()) params.push(`promoCode=${encodeURIComponent(promoCode.trim())}`);
+  return `${APPLICATION_URL}/expedier-colis?${params.join("&")}`;
 }
 
 export function detailUrl({ kind, offer }: OfferEntry) {
@@ -76,3 +92,107 @@ export function shareOffer(entry: OfferEntry) {
     detailUrl(entry),
   ].filter(Boolean).join("\n\n");
 }
+
+// ---- Presentation helpers shared by the "Départs et tarifs" pages ----
+
+const TIME_ZONE = "Africa/Porto-Novo";
+const num = (value: unknown) => { const n = Number(value); return Number.isFinite(n) ? n : null; };
+
+export const modeLabel = (kind: OfferKind) => (kind === "maritime" ? "Bateau" : "Avion");
+export const unitLabel = (kind: OfferKind) => (kind === "maritime" ? "CBM" : "kg");
+
+/** "Chine - Cotonou (Articles ordinaires)" -> "Avion, articles ordinaires". */
+export function shortTitle({ kind, offer }: OfferEntry) {
+  const inner = offer.titre?.match(/\(([^)]+)\)\s*$/)?.[1]?.trim();
+  const label = inner ? inner.charAt(0).toLowerCase() + inner.slice(1) : offer.titre || offer.reference || "offre";
+  return `${modeLabel(kind)}, ${label}`;
+}
+
+/** Landing page URL of the offer detail: /tarifs/avion/<id> or /tarifs/bateau/<id>. */
+export function offerPath({ kind, offer }: OfferEntry) {
+  return `/tarifs/${kind === "maritime" ? "bateau" : "avion"}/${encodeURIComponent(offer.id)}`;
+}
+
+export function kindFromSlug(slug: string): OfferKind | null {
+  return slug === "bateau" ? "maritime" : slug === "avion" ? "air" : null;
+}
+
+export function minimumQuantity({ kind, offer }: OfferEntry) {
+  const value = num(kind === "maritime" ? offer.volumeMinimumCbm : offer.poidsMinimumKg ?? 1);
+  return value !== null && value > 0 ? value : null;
+}
+
+export function remainingQuantity({ kind, offer }: OfferEntry) {
+  return num(kind === "maritime" ? offer.volumeDisponibleCbm : offer.poidsDisponibleKg);
+}
+
+export function capacity({ kind, offer }: OfferEntry) {
+  return num(kind === "maritime" ? offer.capaciteCbm : offer.capaciteKg);
+}
+
+export function fillPercent({ offer }: OfferEntry) {
+  const value = num(offer.pourcentageRemplissage);
+  return value === null ? null : Math.min(100, Math.max(0, value));
+}
+
+export function tierPrice({ kind }: OfferEntry, tier: PriceTier) {
+  const value = num(kind === "maritime" ? tier.prixParCbm : tier.prixParKg);
+  return value !== null && value > 0 ? value : null;
+}
+
+export function formatAmount(value: number) {
+  return value.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+}
+
+function validDate(value?: string | null) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) ? date : null;
+}
+
+/** "25 déc." */
+export function formatShortDate(value?: string | null) {
+  const date = validDate(value);
+  return date ? date.toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: TIME_ZONE }) : null;
+}
+
+/** "25 décembre 2026", with "1er" for the first day of the month. */
+export function formatLongDate(value?: string | null) {
+  const date = validDate(value);
+  if (!date) return null;
+  const text = date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: TIME_ZONE });
+  return text.replace(/^1 /, "1er ");
+}
+
+/** Day and month for the date tile of a departure: { day: "1er", month: "janv." }. */
+export function dateTile(value?: string | null) {
+  const date = validDate(value);
+  if (!date) return null;
+  const day = date.toLocaleDateString("fr-FR", { day: "numeric", timeZone: TIME_ZONE });
+  const month = date.toLocaleDateString("fr-FR", { month: "short", timeZone: TIME_ZONE });
+  return { day: day === "1" ? "1er" : day, month };
+}
+
+export const SIGNAL_LABELS: Record<string, string> = {
+  OFFRE_OUVERTE: "Offre ouverte",
+  CONTENEUR_OUVERT: "Conteneur ouvert",
+  REMPLISSAGE_EN_COURS: "Remplissage en cours",
+  BIENTOT_COMPLET: "Bientôt complet",
+  COMPLET: "Complet",
+};
+
+export const PAYMENT_DEADLINES: Record<string, string> = {
+  ENREGISTREMENT: "à l’enregistrement",
+  DEPOT: "au dépôt",
+  AVANT_DEPART: "avant le départ",
+  ARRIVEE: "à l’arrivée",
+  AVANT_LIVRAISON: "avant la livraison",
+};
+
+export const PAYMENT_METHODS: Record<string, string> = {
+  MOBILE_MONEY: "Mobile Money",
+  CARTE: "Carte",
+  VIREMENT: "Virement",
+  ESPECES: "Espèces",
+  CHEQUE: "Chèque",
+};

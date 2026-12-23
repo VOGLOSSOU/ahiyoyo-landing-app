@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Design mockups (large exported HTML files, kept locally only)
+/Ahiyoyo – app simplifiée*.html

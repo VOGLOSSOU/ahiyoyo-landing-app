@@ -10,6 +10,9 @@
   --color-amber-deep: #fdc354;
   --color-postal: #FB923C;
   --color-slate: #5B6673;
+  /* Same accent/tint pair as the client app: readable amber text and a soft amber fill. */
+  --color-accent: #905700;
+  --color-tint: #fff3d7;
 }
 
 .dark {
@@ -17,6 +20,8 @@
   --color-paper: #0D1117;
   --color-paper-alt: #151B23;
   --color-slate: #A8B0BD;
+  --color-accent: #fdc354;
+  --color-tint: #2c261a;
 }
 
 @layer base {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PublicTracking from "@/components/PublicTracking";
+import TrackingView from "@/components/tracking/TrackingView";
 
 export const metadata: Metadata = {
   title: "Suivi de colis et commande - Ahiyoyo",
@@ -15,7 +15,7 @@ export default function TrackingPage() {
       <Navbar />
       <main className="min-h-screen pt-(--header-h)">
         <Suspense fallback={<div className="min-h-[70vh] bg-paper" />}>
-          <PublicTracking />
+          <TrackingView />
         </Suspense>
       </main>
       <Footer />

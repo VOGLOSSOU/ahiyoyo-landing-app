@@ -14,7 +14,7 @@ const linkGroups = [
     title: "Ahiyoyo",
     links: [
       { href: "/comment-ca-marche", label: "Comment ça marche" },
-      { href: "/tarifs", label: "Adresses et tarifs" },
+      { href: "/tarifs", label: "Départs et tarifs" },
       { href: MARKET_URL, label: "Marketplace" },
       { href: "/suivi", label: "Suivre un envoi" },
       { href: "/blog", label: "Blog" },

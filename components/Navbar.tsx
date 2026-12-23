@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useTheme } from "@/app/theme-provider";
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL, whatsappUrl } from "@/lib/contact";
 import { MARKET_URL } from "@/lib/ecosystem";
+import TrackingBar from "@/components/tracking/TrackingBar";
 
 function ThemeToggleButton({ className = "" }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
@@ -62,14 +63,18 @@ export default function Navbar() {
   return (
     <header ref={navRef} className="fixed top-0 left-0 right-0 z-50">
       <nav className="bg-paper/90 backdrop-blur-sm" style={{ boxShadow: "0 1px 0 rgba(20,22,31,.08)" }}>
-      <div className="max-w-7xl mx-auto px-5 md:px-6 h-16 flex items-center justify-between">
+      <div className="max-w-[90rem] mx-auto px-5 md:px-6 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center" onClick={closeMenu}>
           <Image src="/ahiyoyo.png" alt="Ahiyoyo" width={512} height={167} priority className="h-8 w-auto" />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium text-slate whitespace-nowrap">
-          <Link href="/suivi" className="hover:text-ink transition-colors">Suivi</Link>
-          <Link href="/tarifs" className="hover:text-ink transition-colors">Adresses et tarifs</Link>
+        <Suspense fallback={<div className="hidden xl:block flex-1 min-w-[200px] max-w-[320px]" />}>
+          <TrackingBar className="hidden xl:flex flex-1 min-w-[200px] max-w-[320px]" />
+        </Suspense>
+
+        <div className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm font-medium text-slate whitespace-nowrap">
+          <Link href="/suivi" className="xl:hidden hover:text-ink transition-colors">Suivi</Link>
+          <Link href="/tarifs" className="hover:text-ink transition-colors">Expédier</Link>
           <a href={MARKET_URL} className="group inline-flex items-center gap-1.5 hover:text-ink transition-colors">
             Marketplace
             <span className="xl:hidden w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
@@ -115,7 +120,7 @@ export default function Navbar() {
           </a>
           <ThemeToggleButton className="hidden sm:flex" />
           <a href="https://app.ahiyoyo.com" aria-label="Mon compte Ahiyoyo" className="btn-primary bg-navy text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 md:px-5 py-2.5 rounded-full whitespace-nowrap">
-            <i className="fa-solid fa-user sm:mr-2 lg:mr-0 xl:mr-2" /><span className="hidden sm:inline lg:hidden xl:inline">Mon compte</span>
+            <i className="fa-solid fa-user sm:mr-2 lg:mr-0" /><span className="hidden sm:inline lg:hidden">Mon compte</span>
           </a>
           <button
             type="button"
@@ -132,13 +137,16 @@ export default function Navbar() {
 
       {menuOpen && (
         <div id="mobile-menu" className="lg:hidden border-t border-ink/10 bg-paper px-5 py-4 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto">
+          <Suspense fallback={null}>
+            <TrackingBar className="mb-2" onSubmitted={closeMenu} />
+          </Suspense>
           <div className="flex flex-col text-sm font-medium text-slate">
             <div className="flex items-center justify-between py-3 border-b border-ink/8">
               <span>Apparence</span>
               <ThemeToggleButton />
             </div>
             <Link href="/suivi" className="py-3 hover:text-ink" onClick={closeMenu}>Suivi</Link>
-            <Link href="/tarifs" className="py-3 hover:text-ink" onClick={closeMenu}>Adresses et tarifs</Link>
+            <Link href="/tarifs" className="py-3 hover:text-ink" onClick={closeMenu}>Expédier</Link>
             <a href={MARKET_URL} className="py-3 hover:text-ink inline-flex items-center gap-2" onClick={closeMenu}>
               Marketplace
               <span className="rounded-full bg-amber text-[#111827] text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 leading-none">Nouveau</span>

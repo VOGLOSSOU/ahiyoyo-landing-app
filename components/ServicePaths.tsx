@@ -33,7 +33,7 @@ const paths: Path[] = [
     icon: "fa-ship",
     title: "Expédier en groupage",
     text: "Maritime ou aérien : partagez un conteneur et payez seulement votre part, au CBM ou au kilo.",
-    cta: "Voir adresses et tarifs",
+    cta: "Voir les départs et tarifs",
     href: "/tarifs",
   },
   {

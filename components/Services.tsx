@@ -15,7 +15,7 @@ const journeys = [
     id: "importer", label: "Importer", icon: "fa-plane-arrival", title: "Faire venir vos marchandises en Afrique",
     description: "Choisissez la route adaptée à votre urgence et à votre volume. Ahiyoyo coordonne la réception, le groupage et l’acheminement.",
     steps: ["Adresse d’entrepôt et instructions claires", "Réception et mesure au cargo", "Fret aérien, maritime ou routier", "Suivi jusqu’au retrait ou à la livraison"],
-    cta: "Voir les adresses et tarifs", href: "/tarifs",
+    cta: "Voir les départs et tarifs", href: "/tarifs",
   },
   {
     id: "exporter", label: "Exporter", icon: "fa-box-open", title: "Vendre et expédier depuis l’Afrique",
