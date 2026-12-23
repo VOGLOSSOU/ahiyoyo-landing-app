@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/app/theme-provider";
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL, whatsappUrl } from "@/lib/contact";
+import { MARKET_URL } from "@/lib/ecosystem";
 
 function ThemeToggleButton({ className = "" }: { className?: string }) {
   const { theme, toggleTheme } = useTheme();
@@ -23,7 +24,7 @@ function ThemeToggleButton({ className = "" }: { className?: string }) {
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"start" | "activities" | "legal" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<"start" | "activities" | null>(null);
 
   useEffect(() => {
     const closeOnOutsideClick = (event: PointerEvent) => {
@@ -54,7 +55,7 @@ export default function Navbar() {
     setOpenDropdown(null);
   };
 
-  const toggleDropdown = (dropdown: "start" | "activities" | "legal") => {
+  const toggleDropdown = (dropdown: "start" | "activities") => {
     setOpenDropdown((current) => current === dropdown ? null : dropdown);
   };
 
@@ -66,9 +67,14 @@ export default function Navbar() {
           <Image src="/ahiyoyo.png" alt="Ahiyoyo" width={512} height={167} priority className="h-8 w-auto" />
         </Link>
 
-        <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-sm font-medium text-slate whitespace-nowrap">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-6 text-sm font-medium text-slate whitespace-nowrap">
           <Link href="/suivi" className="hover:text-ink transition-colors">Suivi</Link>
           <Link href="/tarifs" className="hover:text-ink transition-colors">Adresses et tarifs</Link>
+          <a href={MARKET_URL} className="group inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+            Marketplace
+            <span className="xl:hidden w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
+            <span className="hidden xl:inline rounded-full bg-amber text-[#111827] text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 leading-none transition-transform group-hover:-rotate-6">Nouveau</span>
+          </a>
           <Link href="/blog" className="hover:text-ink transition-colors">Blog</Link>
           <Link href="/faq" className="hover:text-ink transition-colors">FAQ</Link>
           <div className="relative group/dropdown">
@@ -92,17 +98,6 @@ export default function Navbar() {
                 <a href="https://app.ahiyoyo.com/mes-devis" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-file-invoice text-amber w-4" />Mes devis</a>
                 <a href="https://app.ahiyoyo.com/mes-commandes" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-cart-shopping text-amber w-4" />Mes commandes</a>
                 <a href="https://app.ahiyoyo.com/mes-colis" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-box-open text-amber w-4" />Mes colis</a>
-              </div>
-            </div>
-          </div>
-          <div className="relative group/dropdown">
-            <button type="button" onClick={() => toggleDropdown("legal")} className="flex items-center gap-2 hover:text-ink transition-colors" aria-expanded={openDropdown === "legal"} aria-haspopup="menu">
-              Légal <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${openDropdown === "legal" ? "rotate-180" : ""}`} />
-            </button>
-            <div className={`absolute top-full right-0 pt-4 w-64 transition-[opacity,visibility] duration-150 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto ${openDropdown === "legal" ? "visible opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`} role="menu">
-              <div className="waybill border border-ink/10 !rounded-xl !shadow-lg p-2">
-                <Link href="/cgu" onClick={closeMenu} className="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition" role="menuitem"><i className="fa-solid fa-file-contract text-amber mt-0.5" /><span><span className="block text-sm font-semibold text-ink">Conditions générales</span><span className="block text-[11px] text-slate mt-0.5">Utilisation et services</span></span></Link>
-                <Link href="/confidentialite" onClick={closeMenu} className="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition" role="menuitem"><i className="fa-solid fa-shield-halved text-amber mt-0.5" /><span><span className="block text-sm font-semibold text-ink">Confidentialité</span><span className="block text-[11px] text-slate mt-0.5">Protection des données</span></span></Link>
               </div>
             </div>
           </div>
@@ -144,6 +139,10 @@ export default function Navbar() {
             </div>
             <Link href="/suivi" className="py-3 hover:text-ink" onClick={closeMenu}>Suivi</Link>
             <Link href="/tarifs" className="py-3 hover:text-ink" onClick={closeMenu}>Adresses et tarifs</Link>
+            <a href={MARKET_URL} className="py-3 hover:text-ink inline-flex items-center gap-2" onClick={closeMenu}>
+              Marketplace
+              <span className="rounded-full bg-amber text-[#111827] text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 leading-none">Nouveau</span>
+            </a>
             <Link href="/blog" className="py-3 hover:text-ink" onClick={closeMenu}>Blog</Link>
             <Link href="/faq" className="py-3 hover:text-ink" onClick={closeMenu}>FAQ</Link>
             <div className="border-t border-ink/8 mt-2 pt-2">

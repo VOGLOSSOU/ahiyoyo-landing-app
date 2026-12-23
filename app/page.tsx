@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import Corridors from "@/components/Corridors";
 import Partners from "@/components/Partners";
 import ServicePaths from "@/components/ServicePaths";
+import MarketplaceSection from "@/components/MarketplaceSection";
 import Problem from "@/components/Problem";
 import Audiences from "@/components/Audiences";
 import Pricing from "@/components/Pricing";
@@ -23,6 +24,7 @@ export default async function Home() {
       <Corridors />
       <Partners />
       <ServicePaths />
+      <MarketplaceSection />
       <Problem />
       <Audiences />
       <Pricing />

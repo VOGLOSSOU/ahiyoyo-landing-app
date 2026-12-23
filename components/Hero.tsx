@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
 import HeroVisual from "./HeroVisual";
+import { MARKET_URL } from "@/lib/ecosystem";
 
 export default function Hero() {
   return (
@@ -12,6 +13,11 @@ export default function Hero() {
         <div className="relative w-full max-w-7xl mx-auto px-5 md:px-6 pt-14 pb-4 md:pt-20 lg:py-24 order-first">
           <Reveal>
             <div className="max-w-xl">
+              <a href={MARKET_URL} className="group mb-7 inline-flex max-w-full items-center gap-2.5 rounded-full border border-ink/10 bg-paper/80 backdrop-blur-sm py-1.5 pl-1.5 pr-4 text-xs sm:text-sm shadow-sm transition hover:border-amber/50">
+                <span className="rounded-full bg-amber text-[#111827] px-2.5 py-1 font-mono-tag text-[10px] font-bold">NOUVEAU</span>
+                <span className="truncate"><span className="font-semibold text-ink">Découvrez Ahiyoyo Market</span><span className="hidden sm:inline text-slate"> · Bons plans et Made in Africa</span></span>
+                <i className="fa-solid fa-arrow-right text-[10px] text-ink transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
               <h1 className="text-[2.65rem] sm:text-5xl md:text-6xl lg:text-[3.6rem] xl:text-[3.9rem] font-display font-bold leading-[1.14] tracking-[-.035em] mb-7">
                 <span className="hl hl-ink hl-d1">Achetez</span>, <span className="hl hl-ink hl-d2">vendez</span> <span className="hl-link">et</span> <span className="hl hl-ink hl-d3">expédiez</span> <span className="hl-link">à</span> <span className="hl hl-amber hl-d4">l’international</span> <span className="hl-link">depuis</span> <span className="hl hl-amber hl-d5">l’Afrique</span>.
               </h1>

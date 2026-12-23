@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL, whatsappUrl } from "@/lib/contact";
+import { MARKET_URL } from "@/lib/ecosystem";
 
 const agencies = [
   { country: "Bénin", flagCode: "bj", address: "Gbégamey, avant dernier von avant le carrefour Kossi en prenant le trafic local en quittant l'étoile Rouge, Cotonou", phone: "+229 01 91 08 41 41" },
@@ -14,6 +15,7 @@ const linkGroups = [
     links: [
       { href: "/comment-ca-marche", label: "Comment ça marche" },
       { href: "/tarifs", label: "Adresses et tarifs" },
+      { href: MARKET_URL, label: "Marketplace" },
       { href: "/suivi", label: "Suivre un envoi" },
       { href: "/blog", label: "Blog" },
       { href: "/faq", label: "FAQ" },

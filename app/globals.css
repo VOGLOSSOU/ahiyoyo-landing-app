@@ -640,3 +640,38 @@
   background-clip: text;
   color: transparent;
 }
+
+/* Marketplace cards: lift on hover, the deal pictures fan out and the
+   bottles bob up one after another. Tailwind's rotate-* utilities use the
+   standalone `rotate` property, so `translate` can move them independently. */
+.market-card {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.market-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px -32px rgba(0,0,0,.5);
+}
+
+.market-polaroid {
+  transition: translate .45s cubic-bezier(.34, 1.4, .64, 1), scale .45s ease;
+}
+
+.market-card:hover .market-polaroid:nth-child(1) { translate: -10% -4%; }
+.market-card:hover .market-polaroid:nth-child(2) { translate: 0 -12%; scale: 1.05; }
+.market-card:hover .market-polaroid:nth-child(3) { translate: 10% -4%; }
+
+.market-bottle {
+  transition: translate .4s cubic-bezier(.34, 1.5, .64, 1);
+}
+
+.market-card:hover .market-bottle { translate: 0 -10px; }
+.market-card:hover .market-bottle:nth-child(2) { transition-delay: .05s; }
+.market-card:hover .market-bottle:nth-child(3) { transition-delay: .1s; }
+.market-card:hover .market-bottle:nth-child(4) { transition-delay: .15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .market-card:hover,
+  .market-card:hover .market-polaroid,
+  .market-card:hover .market-bottle { transform: none; translate: none; scale: none; }
+}
