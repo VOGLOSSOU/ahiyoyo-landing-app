@@ -17,6 +17,13 @@ const africaProducts = [
   { src: "/market/b_teli_trad.webp", alt: "Farine TéliBAO traditionnelle", width: 360, height: 480, className: "h-[78%]" },
 ];
 
+// Mobile Money operators accepted on the marketplace (logos in public/mobile-money).
+const operators = [
+  { src: "/mobile-money/mtn-momo.webp", name: "MTN MoMo" },
+  { src: "/mobile-money/moov-money.webp", name: "Moov Money" },
+  { src: "/mobile-money/celtiis-cash.webp", name: "Celtiis Cash" },
+];
+
 const benefits = [
   { icon: "fa-user-slash", title: "Sans créer de compte", text: "Vous commandez en quelques clics." },
   { icon: "fa-mobile-screen-button", title: "Mobile Money", text: "MTN, Moov et Celtiis." },
@@ -138,7 +145,27 @@ export default function MarketplaceSection() {
 
         <Reveal stagger>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map((benefit) => (
+            {benefits.map((benefit) => benefit.title === "Mobile Money" ? (
+              <li key={benefit.title} className="flex flex-col justify-center gap-3 rounded-2xl border border-ink/8 bg-paper-alt p-5">
+                <span className="flex items-center justify-between gap-3">
+                  <span className="font-display font-semibold">Mobile Money</span>
+                  <span className="text-xs text-slate">Payez avec</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  {operators.map((operator) => (
+                    <Image
+                      key={operator.name}
+                      src={operator.src}
+                      alt={operator.name}
+                      title={operator.name}
+                      width={240}
+                      height={144}
+                      className="h-auto w-[30%] max-w-16 rounded-lg shadow-[0_6px_14px_-8px_rgba(0,0,0,.45)] transition-transform duration-300 hover:-translate-y-0.5"
+                    />
+                  ))}
+                </span>
+              </li>
+            ) : (
               <li key={benefit.title} className="flex items-center gap-4 rounded-2xl border border-ink/8 bg-paper-alt p-5">
                 <span className="w-11 h-11 rounded-xl bg-amber/15 text-amber flex items-center justify-center flex-shrink-0">
                   <i className={`fa-solid ${benefit.icon}`} aria-hidden="true" />
