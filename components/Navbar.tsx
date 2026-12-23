@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useTheme } from "@/app/theme-provider";
 import { SUPPORT_PHONE_DISPLAY, SUPPORT_PHONE_TEL, whatsappUrl } from "@/lib/contact";
 import { MARKET_URL } from "@/lib/ecosystem";
@@ -22,7 +23,14 @@ function ThemeToggleButton({ className = "" }: { className?: string }) {
   );
 }
 
+// Header links read as buttons: bold label, soft background on hover, amber when active.
+const NAV_ITEM = "inline-flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-ink/80 transition hover:bg-ink/[.06] hover:text-ink aria-[current=page]:bg-tint aria-[current=page]:text-accent";
+// "!" because Font Awesome (loaded after Tailwind) sets display on its icons.
+const NAV_ICON = "hidden! min-[1440px]:inline-block! text-[13px] text-accent";
+
 export default function Navbar() {
+  const pathname = usePathname();
+  const isCurrent = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
   const navRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<"start" | null>(null);
@@ -64,7 +72,7 @@ export default function Navbar() {
     <header ref={navRef} className="fixed top-0 left-0 right-0 z-50">
       <nav className="bg-paper/90 backdrop-blur-sm" style={{ boxShadow: "0 1px 0 rgba(20,22,31,.08)" }}>
       <div className="max-w-[90rem] mx-auto px-5 md:px-6 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center" onClick={closeMenu}>
+        <Link href="/" className="flex shrink-0 items-center" onClick={closeMenu}>
           <Image src="/ahiyoyo.png" alt="Ahiyoyo" width={512} height={167} priority className="h-8 w-auto" />
         </Link>
 
@@ -72,19 +80,23 @@ export default function Navbar() {
           <TrackingBar className="hidden lg:flex flex-1 min-w-[220px] max-w-[460px]" />
         </Suspense>
 
-        <div className="hidden lg:flex items-center gap-3 xl:gap-5 text-sm font-medium text-slate whitespace-nowrap">
-          <Link href="/tarifs" className="hover:text-ink transition-colors">Expédier</Link>
-          <a href={MARKET_URL} className="group inline-flex items-center gap-1.5 hover:text-ink transition-colors">
-            Marketplace
-            <span className="xl:hidden w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
-            <span className="hidden xl:inline rounded-full bg-amber text-[#111827] text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 leading-none transition-transform group-hover:-rotate-6">Nouveau</span>
+        <div className="hidden lg:flex items-center gap-1 text-sm whitespace-nowrap">
+          <Link href="/tarifs" className={NAV_ITEM} aria-current={isCurrent("/tarifs")}>
+            <i className={`fa-solid fa-box ${NAV_ICON}`} aria-hidden="true" />Expédier
+          </Link>
+          <a href={MARKET_URL} className={`group ${NAV_ITEM}`}>
+            <i className={`fa-solid fa-bag-shopping ${NAV_ICON}`} aria-hidden="true" />Marketplace
+            <span className="min-[1440px]:hidden w-1.5 h-1.5 rounded-full bg-amber" aria-hidden="true" />
+            <span className="hidden min-[1440px]:inline rounded-full bg-amber text-[#111827] text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 leading-none transition-transform group-hover:-rotate-6">Nouveau</span>
           </a>
-          <Link href="/blog" className="hover:text-ink transition-colors">Blog</Link>
+          <Link href="/blog" className={NAV_ITEM} aria-current={isCurrent("/blog")}>
+            <i className={`fa-solid fa-newspaper ${NAV_ICON}`} aria-hidden="true" />Blog
+          </Link>
           <div className="relative group/dropdown">
-            <button type="button" onClick={() => toggleDropdown("start")} className="flex items-center gap-2 hover:text-ink transition-colors" aria-expanded={openDropdown === "start"} aria-haspopup="menu">
-              Démarrer <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${openDropdown === "start" ? "rotate-180" : ""}`} />
+            <button type="button" onClick={() => toggleDropdown("start")} className={`${NAV_ITEM} ${openDropdown === "start" ? "bg-ink/[.06] text-ink" : ""}`} aria-expanded={openDropdown === "start"} aria-haspopup="menu">
+              <i className={`fa-solid fa-circle-play ${NAV_ICON}`} aria-hidden="true" />Démarrer <i className={`fa-solid fa-chevron-down text-[9px] transition-transform ${openDropdown === "start" ? "rotate-180" : ""}`} />
             </button>
-            <div className={`absolute top-full left-0 pt-4 w-64 transition-[opacity,visibility] duration-150 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto ${openDropdown === "start" ? "visible opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`} role="menu">
+            <div className={`absolute top-full left-0 pt-2 w-64 transition-[opacity,visibility] duration-150 group-hover/dropdown:visible group-hover/dropdown:opacity-100 group-hover/dropdown:pointer-events-auto ${openDropdown === "start" ? "visible opacity-100 pointer-events-auto" : "invisible opacity-0 pointer-events-none"}`} role="menu">
               <div className="waybill border border-ink/10 !rounded-xl !shadow-lg p-2">
                 <a href="https://app.ahiyoyo.com/expedier-colis" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-box text-amber w-4" />Enregistrer un colis</a>
                 <a href="https://app.ahiyoyo.com/nouvelle-demande" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 hover:bg-amber/10 transition text-ink" role="menuitem"><i className="fa-solid fa-file-circle-plus text-amber w-4" />Demander un devis</a>
@@ -95,18 +107,18 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <a href={SUPPORT_PHONE_TEL} className="group hidden lg:flex items-center gap-2.5 mr-1 xl:mr-3" aria-label={`Appeler le service client au ${SUPPORT_PHONE_DISPLAY}`}>
+          <a href={SUPPORT_PHONE_TEL} title={`Appeler le ${SUPPORT_PHONE_DISPLAY}`} className="group hidden lg:flex items-center gap-2.5 min-[1440px]:mr-3" aria-label={`Appeler le service client au ${SUPPORT_PHONE_DISPLAY}`}>
             <span className="w-10 h-10 rounded-full bg-amber text-[#111827] flex items-center justify-center shadow-md shadow-amber/30 transition-transform group-hover:-translate-y-0.5">
               <i className="fa-solid fa-phone-volume text-sm" aria-hidden="true" />
             </span>
-            <span className="hidden xl:block leading-tight">
+            <span className="hidden min-[1440px]:block leading-tight">
               <span className="block font-display font-bold text-sm text-ink whitespace-nowrap">{SUPPORT_PHONE_DISPLAY}</span>
               <span className="block text-[11px] text-slate whitespace-nowrap">Nous vous écoutons</span>
             </span>
           </a>
           <ThemeToggleButton className="hidden sm:flex" />
           <a href="https://app.ahiyoyo.com" aria-label="Mon compte Ahiyoyo" className="btn-primary bg-navy text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 md:px-5 py-2.5 rounded-full whitespace-nowrap">
-            <i className="fa-solid fa-user sm:mr-2 lg:mr-0" /><span className="hidden sm:inline lg:hidden">Mon compte</span>
+            <i className="fa-solid fa-user sm:mr-2 lg:mr-0 min-[1440px]:mr-2!" /><span className="hidden sm:inline lg:hidden min-[1440px]:inline!">Mon compte</span>
           </a>
           <button
             type="button"

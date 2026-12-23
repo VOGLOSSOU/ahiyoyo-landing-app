@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { APPLICATION_URL, currentPrice, dateTile, formatAmount, formatShortDate, offerPath, shortTitle, signupUrl, unitLabel, type OfferEntry, type OfferKind } from "@/lib/groupageOffers";
+import { APPLICATION_URL, currentPrice, dateTile, formatAmount, formatShortDate, offerPath, shortTitle, unitLabel, type OfferEntry, type OfferKind } from "@/lib/groupageOffers";
 
 type Mode = "all" | OfferKind;
 const MODES: Array<[Mode, string]> = [["all", "Tous"], ["air", "Avion"], ["maritime", "Bateau"]];
@@ -23,34 +23,34 @@ function OfferRow({ entry }: { entry: OfferEntry }) {
   const tile = dateTile(entry.offer.dateDepartEstimee);
   const deadline = formatShortDate(entry.offer.dateClotureCible);
   const price = currentPrice(entry);
+  // The whole row opens the offer: dates, deposit address, conditions and price estimate.
   return (
-    <article className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4 sm:flex-nowrap">
-      <Link href={offerPath(entry)} className="group flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-tint text-accent" title={tile ? "Départ estimé" : "Départ à confirmer"}>
-          {tile ? (
-            <span className="text-center leading-none">
-              <b className="block font-display text-lg">{tile.day}</b>
-              <span className="text-[11px]">{tile.month}</span>
-            </span>
-          ) : <i className={`fa-solid ${entry.kind === "maritime" ? "fa-ship" : "fa-plane"}`} aria-hidden="true" />}
-        </span>
-        <span className="min-w-0 flex-1">
-          <strong className="block font-display text-base sm:text-lg leading-snug group-hover:text-accent transition-colors">{shortTitle(entry)}</strong>
-          <span className="block text-sm text-slate">{deadline ? `Dépôt avant le ${deadline}` : "Dépôt à confirmer"}</span>
-        </span>
-        <span className="shrink-0 text-right">
-          {price !== null ? (
-            <>
-              <b className="block font-display text-lg">{formatAmount(price)}</b>
-              <span className="block text-sm text-slate">FCFA par {unitLabel(entry.kind)}</span>
-            </>
-          ) : <span className="text-sm text-slate">Tarif à consulter</span>}
-        </span>
-      </Link>
-      <a href={signupUrl(entry)} className="w-full rounded-xl border border-ink/15 px-5 py-3 text-center text-sm font-semibold text-ink transition hover:border-amber hover:bg-tint sm:w-auto">
-        Réserver
-      </a>
-    </article>
+    <Link href={offerPath(entry)} aria-label={`Voir l’offre : ${shortTitle(entry)}`}
+      className="group -mx-2 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl px-2 py-4 transition hover:bg-ink/[.04] focus-visible:outline-2 focus-visible:outline-amber sm:-mx-3 sm:flex-nowrap sm:px-3">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-tint text-accent" title={tile ? "Départ estimé" : "Départ à confirmer"}>
+        {tile ? (
+          <span className="text-center leading-none">
+            <b className="block font-display text-lg">{tile.day}</b>
+            <span className="text-[11px]">{tile.month}</span>
+          </span>
+        ) : <i className={`fa-solid ${entry.kind === "maritime" ? "fa-ship" : "fa-plane"}`} aria-hidden="true" />}
+      </span>
+      <span className="min-w-0 flex-1">
+        <strong className="block font-display text-base leading-snug transition-colors group-hover:text-accent sm:text-lg">{shortTitle(entry)}</strong>
+        <span className="block text-sm text-slate">{deadline ? `Dépôt avant le ${deadline}` : "Dépôt à confirmer"}</span>
+      </span>
+      <span className="shrink-0 text-right">
+        {price !== null ? (
+          <>
+            <b className="block font-display text-lg">{formatAmount(price)}</b>
+            <span className="block text-sm text-slate">FCFA par {unitLabel(entry.kind)}</span>
+          </>
+        ) : <span className="text-sm text-slate">Tarif à consulter</span>}
+      </span>
+      <span className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-ink/15 px-5 py-3 text-sm font-semibold text-ink transition group-hover:border-amber group-hover:bg-amber group-hover:text-[#111827] sm:w-auto">
+        Voir l’offre <i className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </span>
+    </Link>
   );
 }
 
@@ -129,6 +129,12 @@ export default function OffersBoard({ entries, errors }: { entries: OfferEntry[]
         </div>
       )}
 
+      {visible.length > 0 && (
+        <p className="mb-3 flex items-center gap-2 text-sm text-slate">
+          <i className="fa-regular fa-hand-pointer text-accent" aria-hidden="true" />
+          Cliquez sur une offre pour voir l’adresse de dépôt, les conditions et estimer votre prix.
+        </p>
+      )}
       {visible.length > 0 ? (
         <div className="divide-y divide-ink/8 rounded-[1.6rem] border border-ink/10 bg-paper-alt px-4 sm:px-6">
           {visible.map((entry) => <OfferRow key={`${entry.kind}-${entry.offer.id}`} entry={entry} />)}
