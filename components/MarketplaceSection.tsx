@@ -44,7 +44,7 @@ export default function MarketplaceSection() {
               Nouveau · Ahiyoyo Market
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold leading-[1.2] tracking-[-.02em] mb-4">
-              Des bons plans et du <span className="hero-marker">Made&nbsp;in&nbsp;Africa</span>, en quelques clics.
+              Des bons plans et du Made&nbsp;in&nbsp;Africa, <span className="text-slate">en quelques clics.</span>
             </h2>
             <p className="text-slate md:text-lg leading-relaxed max-w-xl">
               La marketplace Ahiyoyo vous livre des produits importés à prix cassés et le meilleur des producteurs africains.
